@@ -2740,7 +2740,7 @@ h1,h2,h3,p,ul{ margin:0; }
       _subject: 'TOPIK Sprint Early Access Signup'
     };
     var ctrl = typeof window.AbortController === 'function' ? new window.AbortController() : null;
-    var timer = setTimeout(function () { if (ctrl) { try { ctrl.abort(); } catch (e) { /* ignore */ } } }, 15000);
+    var timer = setTimeout(function () { if (ctrl) { try { ctrl.abort(); } catch (e) { /* ignore */ } } }, 90000);
     window.fetch(FORMSUBMIT_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
