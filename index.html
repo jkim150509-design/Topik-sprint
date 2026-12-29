@@ -1,0 +1,2812 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F3F5FB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080D1B" media="(prefers-color-scheme: dark)">
+<title>TOPIK Sprint — Free TOPIK Vocabulary &amp; Exam Quiz</title>
+<meta name="description" content="Free TOPIK I &amp; II exam-style vocabulary, grammar and reading quiz with instant explanations in English, Vietnamese and Japanese. Spaced-repetition review deck, exam-date planner and estimated level report.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%232A55F5'/%3E%3Cpath d='M35 10 15 37h13l-2 17 20-27H33l2-17z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+/* ==========================================================================
+   TOPIK Sprint — styles
+   Mobile-first · light & dark automatic · safe-area aware
+   ========================================================================== */
+
+:root{
+  --bg:#F3F5FB;
+  --surface:#FFFFFF;
+  --surface-2:#F2F5FB;
+  --surface-3:#E6ECF8;
+  --ink:#0E1630;
+  --ink-2:#2B3550;
+  --muted:#64708C;
+  --faint:#8B95AE;
+  --line:#E1E7F2;
+  --line-2:#D3DBEA;
+  --brand:#2A55F5;
+  --brand-2:#4B6BFF;
+  --brand-ink:#1A3ACF;
+  --brand-soft:#E7EDFF;
+  --brand-softer:#F1F5FF;
+  --violet:#6D4BFF;
+  --violet-soft:#EEE9FF;
+  --accent:#F25C2E;
+  --accent-soft:#FFEDE5;
+  --ok:#0E9F5A;
+  --ok-soft:#E2F6EB;
+  --ok-line:#9FE0BC;
+  --bad:#DE363C;
+  --bad-soft:#FDECEC;
+  --bad-line:#F4B4B6;
+  --warn:#B26A06;
+  --warn-soft:#FEF3D8;
+  --warn-line:#F2D28E;
+  --glow-1:rgba(84,110,255,.16);
+  --glow-2:rgba(40,190,140,.10);
+  --shadow-sm:0 1px 2px rgba(15,23,42,.05), 0 2px 8px rgba(15,23,42,.04);
+  --shadow-md:0 2px 4px rgba(15,23,42,.04), 0 14px 34px -14px rgba(31,48,110,.22);
+  --shadow-lg:0 24px 60px -20px rgba(15,25,60,.35);
+  --ff:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Noto Sans JP', 'Noto Sans CJK JP', 'Hiragino Sans', 'Yu Gothic UI', 'Segoe UI', Roboto, 'Liberation Sans', 'Helvetica Neue', Arial, sans-serif;
+  --ff-mono:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Noto Sans Mono', monospace;
+}
+
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#080D1B;
+    --surface:#111A2F;
+    --surface-2:#18233D;
+    --surface-3:#1F2C4A;
+    --ink:#EEF2FC;
+    --ink-2:#C9D2E6;
+    --muted:#93A0BD;
+    --faint:#6E7C9C;
+    --line:#22304D;
+    --line-2:#2E3F62;
+    --brand:#6C8BFF;
+    --brand-2:#8AA2FF;
+    --brand-ink:#B9C7FF;
+    --brand-soft:rgba(108,139,255,.16);
+    --brand-softer:rgba(108,139,255,.08);
+    --violet:#A38BFF;
+    --violet-soft:rgba(163,139,255,.16);
+    --accent:#FF8A5F;
+    --accent-soft:rgba(255,138,95,.15);
+    --ok:#4ADE95;
+    --ok-soft:rgba(52,211,153,.14);
+    --ok-line:rgba(52,211,153,.35);
+    --bad:#FF7B7F;
+    --bad-soft:rgba(255,123,127,.14);
+    --bad-line:rgba(255,123,127,.35);
+    --warn:#F5B546;
+    --warn-soft:rgba(245,181,70,.14);
+    --warn-line:rgba(245,181,70,.32);
+    --glow-1:rgba(84,110,255,.22);
+    --glow-2:rgba(40,190,140,.12);
+    --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+    --shadow-md:0 14px 34px -14px rgba(0,0,0,.6);
+    --shadow-lg:0 24px 60px -20px rgba(0,0,0,.7);
+  }
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; color-scheme:light dark; }
+html,body{ margin:0; padding:0; }
+body{
+  font-family:var(--ff);
+  font-size:15px;
+  line-height:1.5;
+  color:var(--ink);
+  background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+  min-height:100dvh;
+}
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    radial-gradient(640px 440px at 88% -6%, var(--glow-1), transparent 70%),
+    radial-gradient(560px 440px at -12% 102%, var(--glow-2), transparent 70%);
+}
+body.modal-open{ overflow:hidden; }
+
+button{ font:inherit; color:inherit; -webkit-tap-highlight-color:transparent; }
+input{ font:inherit; }
+h1,h2,h3,p,ul{ margin:0; }
+:focus-visible{ outline:2.5px solid var(--brand); outline-offset:2px; }
+::selection{ background:var(--brand-soft); }
+
+/* ---------- app shell ---------- */
+#app{
+  max-width:540px;
+  margin:0 auto;
+  padding:0 16px calc(104px + env(safe-area-inset-bottom));
+  position:relative;
+}
+
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:40;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin:0 -16px;
+  padding:calc(env(safe-area-inset-top) + 7px) 16px 5px;
+  background:var(--bg);
+  background:color-mix(in srgb, var(--bg) 86%, transparent);
+  -webkit-backdrop-filter:blur(16px) saturate(1.3);
+  backdrop-filter:blur(16px) saturate(1.3);
+}
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  min-height:44px;
+  padding:0 4px 0 0;
+  border:0;
+  background:transparent;
+  cursor:pointer;
+  border-radius:12px;
+}
+.brand-mark{
+  width:32px;
+  height:32px;
+  border-radius:10px;
+  display:grid;
+  place-items:center;
+  color:#fff;
+  background:linear-gradient(135deg,var(--brand) 0%,var(--violet) 100%);
+  box-shadow:0 6px 14px -6px rgba(42,85,245,.7);
+}
+.brand-mark svg{ width:18px; height:18px; }
+.brand-name{
+  font-size:16.5px;
+  font-weight:800;
+  letter-spacing:-0.03em;
+  white-space:nowrap;
+}
+.brand-name em{ font-style:normal; color:var(--brand-ink); }
+
+.lang-switch{
+  display:flex;
+  align-items:center;
+  gap:2px;
+  padding:2px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--surface-2);
+}
+.lang-btn{
+  min-height:44px;
+  min-width:44px;
+  padding:0 9px;
+  border:0;
+  border-radius:11px;
+  background:transparent;
+  color:var(--muted);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:0;
+  cursor:pointer;
+  transition:background .15s, color .15s;
+}
+.lang-btn.on{
+  background:var(--surface);
+  color:var(--brand-ink);
+  box-shadow:var(--shadow-sm);
+}
+
+.subbar{ margin:4px 0 2px; }
+.upgrade-strip{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  width:100%;
+  min-height:44px;
+  padding:0 12px;
+  border:0;
+  border-radius:14px;
+  background:linear-gradient(135deg,var(--brand) 0%,var(--violet) 100%);
+  color:#fff;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:-0.01em;
+  cursor:pointer;
+  box-shadow:0 10px 22px -12px rgba(42,85,245,.75);
+  transition:transform .1s, filter .15s;
+}
+.upgrade-strip:active{ transform:scale(.99); }
+.upgrade-strip svg{ width:16px; height:16px; flex:0 0 auto; }
+.upgrade-strip span{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+.view{ padding-top:2px; }
+.view.enter{ animation:viewIn .34s cubic-bezier(.2,.75,.2,1) both; }
+
+/* ---------- generic bits ---------- */
+.card-soft{
+  background:var(--surface);
+  border:1.5px solid var(--line);
+  border-radius:20px;
+  padding:14px;
+  box-shadow:var(--shadow-sm);
+}
+.card{
+  margin-top:14px;
+  padding:16px;
+  border-radius:22px;
+  background:var(--surface);
+  border:1.5px solid var(--line);
+  box-shadow:var(--shadow-sm);
+}
+.card h3{
+  margin:0 0 12px;
+  font-size:14px;
+  font-weight:800;
+  letter-spacing:-0.01em;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.card h3 svg{ width:16px; height:16px; flex:0 0 auto; color:var(--muted); }
+.chip{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:3px 8px;
+  border-radius:999px;
+  background:var(--surface-2);
+  color:var(--muted);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.01em;
+  white-space:nowrap;
+}
+.chip-warm{ background:var(--accent-soft); color:var(--accent); }
+.chip-brand{ background:var(--brand-soft); color:var(--brand-ink); }
+.chip-vocab{ background:var(--brand-soft); color:var(--brand-ink); }
+.chip-grammar{ background:var(--violet-soft); color:var(--violet); }
+.chip-reading{ background:var(--ok-soft); color:var(--ok); }
+.lbl{
+  display:inline-block;
+  margin-right:6px;
+  font-size:10.5px;
+  font-weight:800;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--faint);
+}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:48px;
+  padding:0 18px;
+  border:1.5px solid transparent;
+  border-radius:15px;
+  background:var(--surface-2);
+  color:var(--ink);
+  font-size:14.5px;
+  font-weight:800;
+  letter-spacing:-0.01em;
+  line-height:1.25;
+  cursor:pointer;
+  transition:transform .1s, filter .15s, background .15s, border-color .15s;
+  white-space:nowrap;
+}
+.btn:active{ transform:scale(.98); }
+.btn svg{ width:18px; height:18px; flex:0 0 auto; }
+.btn-primary{
+  background:linear-gradient(135deg,var(--brand) 0%,var(--brand-2) 100%);
+  color:#fff;
+  box-shadow:0 12px 24px -12px rgba(42,85,245,.75);
+}
+@media (hover:hover){ .btn-primary:hover{ filter:brightness(1.06); } }
+.btn-ghost{ background:var(--surface); border-color:var(--line); color:var(--ink-2); }
+.btn-soft{ background:var(--brand-soft); color:var(--brand-ink); }
+.btn-upgrade{ background:linear-gradient(135deg,var(--brand) 0%,var(--violet) 100%); color:#fff; }
+.btn-danger{ background:transparent; border-color:var(--line); color:var(--bad); }
+.btn-block{ display:flex; width:100%; white-space:normal; }
+.btn-lg{ min-height:54px; font-size:15.5px; border-radius:17px; }
+.btn-sm{ min-height:44px; padding:0 12px; font-size:13px; border-radius:12px; }
+.btn-flag.on{ background:var(--brand-soft); border-color:transparent; color:var(--brand-ink); }
+.btn-flag.on svg{ fill:currentColor; }
+.icon-btn{
+  flex:0 0 44px;
+  width:44px;
+  height:44px;
+  border-radius:14px;
+  border:1.5px solid var(--line);
+  background:var(--surface);
+  color:var(--ink);
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  transition:background .15s;
+}
+.icon-btn svg{ width:20px; height:20px; }
+.icon-btn.sm{ flex-basis:44px; width:44px; height:44px; border-color:transparent; background:transparent; color:var(--muted); }
+.icon-btn.sm svg{ width:18px; height:18px; }
+.link-btn{
+  display:block;
+  margin:12px auto 0;
+  min-height:44px;
+  padding:0 14px;
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  font-size:12.5px;
+  font-weight:700;
+  text-decoration:underline;
+  text-underline-offset:3px;
+  cursor:pointer;
+}
+
+/* ---------- home ---------- */
+.hero{ padding:14px 2px 2px; }
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:6px 11px;
+  border-radius:999px;
+  background:var(--brand-soft);
+  color:var(--brand-ink);
+  font-size:11.5px;
+  font-weight:800;
+  letter-spacing:-0.005em;
+  line-height:1.3;
+}
+.pulse-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--brand);
+  animation:pulse 2.2s ease-out infinite;
+  flex:0 0 auto;
+}
+.hero h1{
+  margin:13px 0 8px;
+  font-size:clamp(30px,8.6vw,40px);
+  line-height:1.12;
+  letter-spacing:-0.035em;
+  font-weight:800;
+  text-wrap:balance;
+}
+.hero-sub{
+  color:var(--muted);
+  font-size:14.5px;
+  line-height:1.55;
+  max-width:440px;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+
+.block{ margin-top:22px; }
+.block-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+.block-head h2{
+  font-size:12.5px;
+  font-weight:800;
+  letter-spacing:.03em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+.level-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.level-card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:6px;
+  min-height:146px;
+  padding:13px;
+  border-radius:20px;
+  border:1.5px solid var(--line);
+  background:var(--surface);
+  box-shadow:var(--shadow-sm);
+  text-align:left;
+  cursor:pointer;
+  transition:border-color .15s, background .15s, box-shadow .15s, transform .12s;
+}
+.level-card:active{ transform:scale(.985); }
+.level-card.on{
+  border-color:var(--brand);
+  background:var(--brand-softer);
+  box-shadow:0 0 0 3px var(--brand-soft);
+}
+.level-badge{
+  width:34px;
+  height:34px;
+  border-radius:11px;
+  display:grid;
+  place-items:center;
+  background:var(--brand-soft);
+  color:var(--brand-ink);
+  font-size:13.5px;
+  font-weight:800;
+  letter-spacing:-0.02em;
+}
+.level-card[data-level="II"] .level-badge{ background:var(--violet-soft); color:var(--violet); }
+.level-name{ font-size:16px; font-weight:800; letter-spacing:-0.01em; line-height:1.2; }
+.level-sub{ display:block; font-size:11.5px; font-weight:800; color:var(--brand-ink); line-height:1.3; }
+.level-card[data-level="II"] .level-sub{ color:var(--violet); }
+.level-desc{ display:block; font-size:12px; color:var(--muted); line-height:1.45; word-break:keep-all; overflow-wrap:anywhere; }
+.level-meta{ margin-top:auto; font-size:11px; font-weight:700; color:var(--faint); }
+.radio-dot{
+  position:absolute;
+  top:13px;
+  right:13px;
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  border:2px solid var(--line-2);
+  background:var(--surface);
+  transition:all .15s;
+}
+.level-card.on .radio-dot{
+  border-color:var(--brand);
+  background:var(--brand);
+  box-shadow:inset 0 0 0 3.5px var(--surface);
+}
+
+.mode-list{ display:flex; flex-direction:column; gap:10px; }
+.mode-card{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  width:100%;
+  min-height:82px;
+  padding:13px 13px;
+  border-radius:20px;
+  border:1.5px solid var(--line);
+  background:var(--surface);
+  box-shadow:var(--shadow-sm);
+  text-align:left;
+  cursor:pointer;
+  transition:transform .12s, border-color .15s, box-shadow .15s;
+}
+.mode-card:active{ transform:scale(.99); }
+@media (hover:hover){
+  .mode-card:hover{ border-color:var(--line-2); box-shadow:var(--shadow-md); }
+}
+.mode-icon{
+  flex:0 0 46px;
+  width:46px;
+  height:46px;
+  border-radius:15px;
+  display:grid;
+  place-items:center;
+}
+.mode-icon svg{ width:22px; height:22px; }
+.mode-exam .mode-icon{ background:var(--accent-soft); color:var(--accent); }
+.mode-study .mode-icon{ background:var(--brand-soft); color:var(--brand-ink); }
+.mode-review .mode-icon{ background:var(--ok-soft); color:var(--ok); }
+.mode-body{ flex:1; min-width:0; display:flex; flex-direction:column; gap:3px; }
+.mode-top{ display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+.mode-title{ font-size:15.5px; font-weight:800; letter-spacing:-0.015em; }
+.mode-desc{ font-size:12.5px; color:var(--muted); line-height:1.45; word-break:keep-all; overflow-wrap:anywhere; }
+.mode-go{
+  flex:0 0 34px;
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:var(--surface-2);
+  color:var(--muted);
+}
+.mode-go svg{ width:16px; height:16px; }
+
+/* planner */
+.planner-head{ display:flex; align-items:center; gap:11px; }
+.planner-icon{
+  flex:0 0 38px;
+  width:38px;
+  height:38px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  background:var(--brand-soft);
+  color:var(--brand-ink);
+}
+.planner-icon svg{ width:19px; height:19px; }
+.planner-title{ font-size:14px; font-weight:800; letter-spacing:-0.01em; }
+.planner-help{ font-size:12px; color:var(--muted); margin-top:1px; line-height:1.4; }
+.planner-row{ display:flex; gap:8px; margin-top:12px; }
+.date-input{
+  flex:1;
+  min-width:0;
+  height:46px;
+  padding:0 12px;
+  border-radius:13px;
+  border:1.5px solid var(--line);
+  background:var(--surface-2);
+  color:var(--ink);
+  font-size:14px;
+  font-weight:600;
+}
+.date-input:focus{ outline:2px solid var(--brand); outline-offset:1px; }
+.plan-result{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-top:10px;
+  padding:9px 12px;
+  border-radius:12px;
+  background:var(--brand-softer);
+  border:1px solid var(--brand-soft);
+  color:var(--brand-ink);
+  font-size:12.5px;
+  font-weight:700;
+  line-height:1.4;
+}
+.d-day{
+  flex:0 0 auto;
+  padding:2px 8px;
+  border-radius:8px;
+  background:var(--brand);
+  color:#fff;
+  font-size:12px;
+  font-weight:800;
+  font-variant-numeric:tabular-nums;
+}
+.plan-result.warn{ background:var(--warn-soft); border-color:var(--warn-line); color:var(--warn); }
+
+.disclaimer{
+  margin:24px 6px 0;
+  text-align:center;
+  font-size:11.5px;
+  line-height:1.55;
+  color:var(--faint);
+}
+
+/* ---------- tabbar ---------- */
+.tabbar{
+  position:fixed;
+  left:50%;
+  bottom:0;
+  transform:translateX(-50%);
+  width:100%;
+  max-width:540px;
+  z-index:50;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:4px;
+  padding:7px 12px calc(7px + env(safe-area-inset-bottom));
+  background:var(--surface);
+  background:color-mix(in srgb, var(--surface) 90%, transparent);
+  -webkit-backdrop-filter:blur(18px) saturate(1.4);
+  backdrop-filter:blur(18px) saturate(1.4);
+  border-top:1px solid var(--line);
+  box-shadow:0 -14px 30px -24px rgba(15,25,60,.35);
+}
+.tab{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  min-height:54px;
+  border:0;
+  border-radius:14px;
+  background:transparent;
+  color:var(--muted);
+  font-size:11px;
+  font-weight:800;
+  cursor:pointer;
+  transition:background .15s, color .15s;
+}
+.tab svg{ width:22px; height:22px; }
+.tab.on{ color:var(--brand-ink); background:var(--brand-soft); }
+.tab-badge{
+  position:absolute;
+  top:4px;
+  left:calc(50% + 8px);
+  min-width:17px;
+  height:17px;
+  padding:0 4px;
+  border-radius:999px;
+  background:var(--accent);
+  color:#fff;
+  font-size:10px;
+  font-weight:800;
+  display:grid;
+  place-items:center;
+  font-variant-numeric:tabular-nums;
+}
+
+/* ---------- quiz ---------- */
+.quiz-top{ display:flex; align-items:center; gap:10px; margin-top:10px; }
+.quiz-meta{ flex:1; display:flex; flex-direction:column; align-items:center; line-height:1.2; min-width:0; }
+.quiz-level{ font-size:11px; font-weight:800; letter-spacing:.05em; color:var(--muted); }
+.quiz-count{ font-size:14px; font-weight:800; letter-spacing:-0.01em; }
+.timer{
+  flex:0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  height:40px;
+  min-width:72px;
+  justify-content:center;
+  padding:0 11px;
+  border-radius:999px;
+  border:1.5px solid var(--line);
+  background:var(--surface-2);
+  color:var(--ink-2);
+  font-size:13.5px;
+  font-weight:800;
+  font-variant-numeric:tabular-nums;
+}
+.timer svg{ width:15px; height:15px; }
+.timer-exam{ background:var(--accent-soft); color:var(--accent); border-color:transparent; }
+.timer-exam.low{ background:var(--bad-soft); color:var(--bad); animation:blink .9s steps(2) infinite; }
+.progress{
+  height:6px;
+  margin-top:12px;
+  border-radius:999px;
+  background:var(--surface-3);
+  overflow:hidden;
+}
+.progress > span{
+  display:block;
+  height:100%;
+  border-radius:inherit;
+  background:linear-gradient(90deg,var(--brand),var(--violet));
+  transition:width .35s cubic-bezier(.2,.7,.2,1);
+}
+.q-card{
+  margin-top:14px;
+  padding:15px;
+  border-radius:24px;
+  background:var(--surface);
+  border:1.5px solid var(--line);
+  box-shadow:var(--shadow-md);
+}
+.q-chips{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px; }
+.flag-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-height:44px;
+  margin:-10px -8px -10px 0;
+  padding:0 12px;
+  border:0;
+  border-radius:12px;
+  background:transparent;
+  color:var(--muted);
+  font-size:12.5px;
+  font-weight:800;
+  cursor:pointer;
+  transition:background .15s, color .15s;
+}
+.flag-btn svg{ width:17px; height:17px; }
+.flag-btn.on{ color:var(--brand-ink); background:var(--brand-soft); }
+.flag-btn.on svg{ fill:currentColor; }
+
+.instr{ margin:0 0 10px; font-size:13px; font-weight:600; color:var(--muted); line-height:1.45; }
+.sentence{
+  font-size:clamp(20px,5.6vw,23px);
+  line-height:1.85;
+  font-weight:600;
+  letter-spacing:-0.01em;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+  color:var(--ink);
+}
+.sentence u{
+  text-decoration:underline;
+  text-decoration-thickness:2px;
+  text-underline-offset:5px;
+  text-decoration-color:var(--brand);
+  color:var(--brand-ink);
+  font-weight:700;
+}
+.blank{
+  display:inline-block;
+  min-width:74px;
+  margin:0 3px;
+  padding:0 6px;
+  text-align:center;
+  border-bottom:2px dashed var(--brand);
+  color:var(--brand);
+  font-weight:800;
+  line-height:1.45;
+}
+.blank:empty::before{ content:'\00a0\00a0\00a0\00a0'; }
+.blank.filled{
+  border-bottom-style:solid;
+  border-bottom-color:var(--ok);
+  color:var(--ok);
+  animation:pop .32s cubic-bezier(.2,.9,.3,1.25);
+}
+.passage{
+  padding:13px 15px;
+  border-radius:16px;
+  background:var(--surface-2);
+  border:1px solid var(--line);
+  border-left:3px solid var(--brand);
+  font-size:16.5px;
+  line-height:1.85;
+  font-weight:500;
+  white-space:pre-line;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+.q-question{
+  margin-top:12px;
+  font-size:16px;
+  font-weight:800;
+  line-height:1.5;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+
+.options{ display:flex; flex-direction:column; gap:9px; margin-top:16px; }
+.opt{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  width:100%;
+  min-height:56px;
+  padding:9px 12px;
+  border-radius:16px;
+  border:1.5px solid var(--line);
+  background:var(--surface);
+  color:var(--ink);
+  font-size:16px;
+  font-weight:600;
+  line-height:1.45;
+  text-align:left;
+  cursor:pointer;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+  transition:transform .1s, border-color .15s, background .15s, opacity .2s;
+}
+.opt:active:not(:disabled){ transform:scale(.985); }
+@media (hover:hover){
+  .opt:hover:not(:disabled){ border-color:var(--brand); background:var(--brand-softer); }
+}
+.opt:disabled{ cursor:default; }
+.opt .num{
+  flex:0 0 28px;
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  border:1.5px solid var(--line-2);
+  color:var(--muted);
+  font-size:14px;
+  line-height:1;
+}
+.opt-text{ flex:1; min-width:0; }
+.opt-mark{
+  flex:0 0 22px;
+  width:22px;
+  height:22px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:#fff;
+}
+.opt-mark svg{ width:14px; height:14px; stroke-width:3; }
+.opt.picked{ border-color:var(--brand); background:var(--brand-soft); }
+.opt.picked .num{ background:var(--brand); border-color:var(--brand); color:#fff; }
+.opt.correct{ border-color:var(--ok); background:var(--ok-soft); color:var(--ink); }
+.opt.correct .num{ background:var(--ok); border-color:var(--ok); color:#fff; }
+.opt.correct .opt-mark{ background:var(--ok); }
+.opt.wrong{ border-color:var(--bad); background:var(--bad-soft); }
+.opt.wrong .num{ background:var(--bad); border-color:var(--bad); color:#fff; }
+.opt.wrong .opt-mark{ background:var(--bad); }
+.opt.dim{ opacity:.5; }
+
+.exam-foot{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:13px; }
+.hint{ flex:1; font-size:12px; color:var(--muted); line-height:1.45; }
+
+/* feedback */
+.feedback{
+  margin-top:16px;
+  padding:15px;
+  border-radius:24px;
+  background:var(--surface);
+  border:1.5px solid var(--line);
+  box-shadow:var(--shadow-md);
+  animation:slideUp .32s cubic-bezier(.2,.8,.2,1) both;
+}
+.feedback.is-ok{ border-color:var(--ok-line); }
+.feedback.is-bad{ border-color:var(--bad-line); }
+.fb-head{ display:flex; align-items:center; gap:10px; }
+.fb-icon{ width:34px; height:34px; border-radius:50%; display:grid; place-items:center; color:#fff; flex:0 0 34px; }
+.is-ok .fb-icon{ background:var(--ok); }
+.is-bad .fb-icon{ background:var(--bad); }
+.fb-icon svg{ width:18px; height:18px; stroke-width:3; }
+.fb-title{ font-size:19px; font-weight:800; letter-spacing:-0.02em; }
+.is-ok .fb-title{ color:var(--ok); }
+.is-bad .fb-title{ color:var(--bad); }
+.fb-picked{ display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; margin-top:8px; font-size:13px; color:var(--muted); }
+.fb-picked .val{ color:var(--bad); font-weight:800; text-decoration:line-through; text-decoration-thickness:1.5px; }
+.answer-main{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  margin-top:12px;
+  padding:13px 14px;
+  border-radius:18px;
+  background:var(--surface-2);
+}
+.answer-word{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.aw-text{ font-size:25px; font-weight:800; letter-spacing:-0.02em; line-height:1.3; }
+.answer-roman{ font-family:var(--ff-mono); font-size:13.5px; font-weight:600; color:var(--brand-ink); }
+.answer-meaning{ margin-top:3px; font-size:14px; color:var(--ink-2); line-height:1.5; word-break:keep-all; overflow-wrap:anywhere; }
+
+.speak-btn{
+  flex:0 0 44px;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  border:1.5px solid var(--line);
+  background:var(--surface);
+  color:var(--brand-ink);
+  display:inline-grid;
+  place-items:center;
+  cursor:pointer;
+  transition:transform .1s, background .15s;
+}
+.speak-btn:active{ transform:scale(.92); background:var(--brand-soft); }
+.speak-btn svg{ width:19px; height:19px; }
+.speak-btn.lg{ width:54px; height:54px; border-width:2px; }
+.speak-btn.lg svg{ width:23px; height:23px; }
+
+.example-block{ margin-top:12px; }
+.ex-ko{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:16px;
+  font-weight:600;
+  line-height:1.6;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+.ex-ko > span{ flex:1; min-width:0; }
+.ex-tr{ margin-top:2px; font-size:13.5px; color:var(--muted); line-height:1.55; word-break:keep-all; overflow-wrap:anywhere; }
+.explains{ display:flex; flex-direction:column; gap:8px; margin-top:12px; }
+.ex-item{
+  padding:11px 13px;
+  border-radius:16px;
+  background:var(--surface-2);
+  border-left:3px solid var(--line-2);
+}
+.ex-item.ok{ border-left-color:var(--ok); }
+.ex-item.bad{ border-left-color:var(--bad); }
+.ex-item.tip{ border-left-color:var(--warn); background:var(--warn-soft); }
+.ex-item .ex-label{ margin-bottom:3px; font-size:11.5px; font-weight:800; letter-spacing:.03em; }
+.ex-item.ok .ex-label{ color:var(--ok); }
+.ex-item.bad .ex-label{ color:var(--bad); }
+.ex-item.tip .ex-label{ color:var(--warn); }
+.ex-body{ font-size:13.5px; line-height:1.62; color:var(--ink-2); word-break:keep-all; overflow-wrap:anywhere; }
+.ex-body.pre{ white-space:pre-line; }
+.ex-body.qline{ margin-top:6px; font-weight:700; color:var(--ink); }
+.fb-actions{ display:flex; align-items:center; gap:8px; margin-top:14px; }
+.fb-actions .btn-primary{ flex:1; }
+
+/* ---------- result ---------- */
+.result{ padding-top:12px; }
+.res-top{ display:flex; flex-direction:column; align-items:center; text-align:center; gap:6px; }
+.res-top h1{ margin:2px 0 0; font-size:28px; font-weight:800; letter-spacing:-0.03em; line-height:1.2; }
+.ring-wrap{ position:relative; width:164px; height:164px; margin:8px 0 2px; display:grid; place-items:center; }
+.ring-wrap svg.ring{ position:absolute; inset:0; width:100%; height:100%; transform:rotate(-90deg); }
+.ring-track{ fill:none; stroke:var(--surface-3); stroke-width:12; }
+.ring-fill{ fill:none; stroke:url(#ringGrad); stroke-width:12; stroke-linecap:round; transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1); }
+.ring-center{ display:flex; flex-direction:column; align-items:center; }
+.ring-score{ font-size:38px; font-weight:800; letter-spacing:-0.04em; line-height:1; font-variant-numeric:tabular-nums; }
+.ring-pct{ margin-top:4px; font-size:13px; font-weight:800; color:var(--muted); }
+.res-stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; width:100%; margin-top:12px; }
+.res-stat{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:1px;
+  padding:10px 4px;
+  border-radius:16px;
+  background:var(--surface);
+  border:1.5px solid var(--line);
+}
+.res-stat b{ font-size:16.5px; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:-0.01em; }
+.res-stat span{ font-size:10.5px; font-weight:700; color:var(--muted); }
+.est-card{
+  margin-top:14px;
+  padding:17px 16px;
+  border-radius:24px;
+  background:linear-gradient(135deg,var(--brand-soft) 0%,var(--violet-soft) 100%);
+  text-align:center;
+}
+.est-label{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:11.5px;
+  font-weight:800;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--brand-ink);
+}
+.est-label svg{ width:16px; height:16px; }
+.est-band{ margin:5px 0 6px; font-size:24px; font-weight:800; letter-spacing:-0.025em; line-height:1.25; word-break:keep-all; overflow-wrap:anywhere; }
+.est-note{ font-size:12px; color:var(--muted); line-height:1.5; }
+
+.skill-row{ display:grid; grid-template-columns:74px 1fr auto; align-items:center; gap:10px; margin-top:9px; }
+.skill-name{ font-size:12.5px; font-weight:700; color:var(--ink-2); }
+.bar{ height:8px; border-radius:999px; background:var(--surface-3); overflow:hidden; }
+.bar > i{ display:block; height:100%; border-radius:inherit; background:var(--brand); transition:width .7s cubic-bezier(.2,.8,.2,1); }
+.bar.ok > i{ background:var(--ok); }
+.bar.warn > i{ background:var(--warn); }
+.bar.bad > i{ background:var(--bad); }
+.skill-num{ font-size:12px; font-weight:700; color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.focus-note{
+  margin-top:12px;
+  padding:9px 12px;
+  border-radius:12px;
+  background:var(--warn-soft);
+  color:var(--warn);
+  font-size:12.5px;
+  font-weight:800;
+  line-height:1.4;
+}
+.focus-note.good{ background:var(--ok-soft); color:var(--ok); }
+
+.miss-item{
+  margin-top:8px;
+  border-radius:16px;
+  background:var(--surface-2);
+  border:1px solid var(--line);
+  overflow:hidden;
+}
+.miss-item summary{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-height:58px;
+  padding:11px 12px;
+  list-style:none;
+  cursor:pointer;
+}
+.miss-item summary::-webkit-details-marker{ display:none; }
+.m-ico{ flex:0 0 26px; width:26px; height:26px; border-radius:50%; background:var(--bad); color:#fff; display:grid; place-items:center; }
+.m-ico svg{ width:14px; height:14px; stroke-width:3; }
+.m-main{ flex:1; min-width:0; display:flex; flex-direction:column; }
+.m-word{ font-size:16px; font-weight:800; letter-spacing:-0.01em; line-height:1.3; }
+.m-meaning{ font-size:12px; color:var(--muted); line-height:1.35; }
+.m-arrow{ flex:0 0 18px; width:18px; height:18px; color:var(--muted); transition:transform .2s; }
+.miss-item[open] .m-arrow{ transform:rotate(90deg); }
+.m-body{ display:flex; flex-direction:column; gap:8px; padding:0 12px 12px; font-size:13.5px; line-height:1.6; color:var(--ink-2); word-break:keep-all; overflow-wrap:anywhere; }
+.m-ans{ font-size:13px; }
+.m-ans b{ color:var(--ok); }
+.res-actions{ display:flex; flex-direction:column; gap:9px; margin-top:16px; }
+
+/* ---------- review ---------- */
+.review-top{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:10px; }
+.rev-due{ font-size:12px; font-weight:800; color:var(--muted); }
+.rev-head{ margin-top:14px; }
+.rev-head h1{ font-size:24px; font-weight:800; letter-spacing:-0.03em; line-height:1.2; }
+.rev-head p{ margin-top:5px; font-size:13px; color:var(--muted); line-height:1.5; }
+.banner{
+  margin-top:10px;
+  padding:10px 13px;
+  border-radius:14px;
+  background:var(--brand-soft);
+  color:var(--brand-ink);
+  font-size:12.5px;
+  font-weight:800;
+  line-height:1.4;
+}
+.banner svg{ width:15px; height:15px; vertical-align:-2px; }
+.fc-scene{ margin-top:14px; perspective:1800px; }
+.flashcard{
+  position:relative;
+  height:390px;
+  transform-style:preserve-3d;
+  transition:transform .6s cubic-bezier(.25,.8,.25,1);
+  cursor:pointer;
+  border-radius:26px;
+}
+.flashcard.is-flipped{ transform:rotateY(180deg); }
+.fc-face{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  padding:18px;
+  border-radius:26px;
+  border:1.5px solid var(--line);
+  background:var(--surface);
+  box-shadow:var(--shadow-md);
+  -webkit-backface-visibility:hidden;
+  backface-visibility:hidden;
+  overflow-y:auto;
+}
+.fc-front{
+  align-items:center;
+  justify-content:center;
+  gap:13px;
+  text-align:center;
+  background:linear-gradient(160deg,var(--surface) 55%,var(--brand-softer));
+}
+.fc-tag{
+  padding:5px 10px;
+  border-radius:999px;
+  background:var(--brand-soft);
+  color:var(--brand-ink);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.04em;
+}
+.fc-word{ font-size:clamp(30px,8.4vw,38px); font-weight:800; letter-spacing:-0.025em; line-height:1.25; word-break:keep-all; overflow-wrap:anywhere; }
+.fc-word.sm{ font-size:22px; }
+.fc-hint{ font-size:12px; font-weight:600; color:var(--faint); }
+.fc-back{ transform:rotateY(180deg); gap:10px; text-align:left; justify-content:flex-start; }
+.fc-back-top{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.fc-roman{ display:block; margin-top:1px; font-family:var(--ff-mono); font-size:12.5px; font-weight:600; color:var(--brand-ink); }
+.fc-meaning{ padding:11px 13px; border-radius:16px; background:var(--brand-softer); font-size:17px; font-weight:700; line-height:1.4; word-break:keep-all; overflow-wrap:anywhere; }
+.fc-ex .ex-ko{ font-size:15px; }
+.fc-tip{ margin-top:auto; padding:10px 12px; border-radius:14px; background:var(--surface-2); font-size:12.5px; line-height:1.55; color:var(--ink-2); word-break:keep-all; overflow-wrap:anywhere; }
+.grade-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:14px; }
+.grade-btn{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  min-height:62px;
+  border:1.5px solid transparent;
+  border-radius:17px;
+  cursor:pointer;
+  transition:transform .1s;
+}
+.grade-btn:active{ transform:scale(.96); }
+.grade-btn b{ font-size:15px; font-weight:800; }
+.grade-btn small{ font-size:10.5px; font-weight:800; opacity:.75; font-variant-numeric:tabular-nums; }
+.grade-again{ background:var(--bad-soft); color:var(--bad); }
+.grade-hard{ background:var(--warn-soft); color:var(--warn); }
+.grade-easy{ background:var(--ok-soft); color:var(--ok); }
+
+.deck-row{ display:flex; align-items:center; gap:9px; padding:9px 0; border-top:1px solid var(--line); }
+.deck-row:first-of-type{ border-top:0; padding-top:2px; }
+.deck-row-main{ flex:1; min-width:0; display:flex; flex-direction:column; }
+.deck-row-main b{ font-size:15px; font-weight:800; letter-spacing:-0.01em; line-height:1.3; }
+.deck-row-main span{ font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.due-tag{ flex:0 0 auto; padding:4px 8px; border-radius:999px; background:var(--surface-2); color:var(--muted); font-size:11px; font-weight:800; white-space:nowrap; }
+.due-tag.now{ background:var(--accent-soft); color:var(--accent); }
+
+.empty{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  margin-top:16px;
+  padding:30px 20px;
+  border-radius:26px;
+  border:1.5px solid var(--line);
+  background:var(--surface);
+  text-align:center;
+}
+.empty-ico{ width:68px; height:68px; margin-bottom:4px; border-radius:22px; display:grid; place-items:center; background:var(--brand-soft); color:var(--brand-ink); }
+.empty-ico svg{ width:30px; height:30px; }
+.empty-ico.ok{ background:var(--ok-soft); color:var(--ok); }
+.empty h2{ font-size:19px; font-weight:800; letter-spacing:-0.02em; line-height:1.3; }
+.empty p{ max-width:310px; font-size:13.5px; color:var(--muted); line-height:1.6; word-break:keep-all; overflow-wrap:anywhere; }
+.empty .btn{ margin-top:8px; }
+
+/* ---------- stats ---------- */
+.stats-head{ margin-top:12px; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.stats-head h1{ font-size:24px; font-weight:800; letter-spacing:-0.03em; line-height:1.2; }
+.stats-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }
+.stat-tile{
+  display:flex;
+  flex-direction:column;
+  gap:1px;
+  padding:15px;
+  border-radius:20px;
+  border:1.5px solid var(--line);
+  background:var(--surface);
+  box-shadow:var(--shadow-sm);
+}
+.st-ico{ width:34px; height:34px; margin-bottom:8px; border-radius:11px; display:grid; place-items:center; background:var(--surface-2); color:var(--muted); }
+.st-ico svg{ width:18px; height:18px; }
+.stat-tile b{ font-size:28px; font-weight:800; letter-spacing:-0.03em; line-height:1.1; font-variant-numeric:tabular-nums; }
+.stat-tile b small{ margin-left:3px; font-size:13px; font-weight:700; color:var(--muted); letter-spacing:0; }
+.stat-tile > span{ font-size:12px; font-weight:800; color:var(--muted); }
+.stat-tile.fire .st-ico{ background:var(--accent-soft); color:var(--accent); }
+.stat-tile.ok .st-ico{ background:var(--ok-soft); color:var(--ok); }
+.stat-tile.brand .st-ico{ background:var(--brand-soft); color:var(--brand-ink); }
+.stat-tile.violet .st-ico{ background:var(--violet-soft); color:var(--violet); }
+.stats-note{ margin-top:12px; font-size:12.5px; color:var(--muted); text-align:center; line-height:1.5; }
+.watch-row{ display:flex; align-items:center; gap:9px; padding:9px 0; border-top:1px solid var(--line); }
+.watch-row:first-of-type{ border-top:0; padding-top:2px; }
+.watch-main{ flex:1; min-width:0; display:flex; flex-direction:column; }
+.watch-main b{ font-size:15px; font-weight:800; }
+.watch-main span{ font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.watch-tag{ flex:0 0 auto; padding:4px 8px; border-radius:999px; background:var(--bad-soft); color:var(--bad); font-size:11px; font-weight:800; white-space:nowrap; }
+.danger-zone{ margin-top:22px; display:flex; justify-content:center; }
+
+/* ---------- modal (paywall) ---------- */
+.overlay{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  background:rgba(7,11,24,.6);
+  -webkit-backdrop-filter:blur(5px);
+  backdrop-filter:blur(5px);
+  animation:fadeIn .2s ease both;
+}
+.sheet{
+  position:relative;
+  width:100%;
+  max-width:500px;
+  max-height:93dvh;
+  overflow-y:auto;
+  padding:26px 18px calc(20px + env(safe-area-inset-bottom));
+  border-radius:28px 28px 0 0;
+  background:var(--surface);
+  box-shadow:var(--shadow-lg);
+  animation:sheetUp .36s cubic-bezier(.2,.85,.25,1) both;
+}
+.sheet-grab{ position:absolute; top:9px; left:50%; transform:translateX(-50%); width:42px; height:5px; border-radius:999px; background:var(--line-2); }
+.sheet-close{
+  position:absolute;
+  top:10px;
+  right:12px;
+  width:44px;
+  height:44px;
+  border:0;
+  border-radius:50%;
+  background:var(--surface-2);
+  color:var(--muted);
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+}
+.sheet-close svg{ width:18px; height:18px; }
+.pw-kicker{
+  display:inline-flex;
+  align-items:center;
+  margin-top:8px;
+  padding:5px 10px;
+  border-radius:999px;
+  background:var(--brand-soft);
+  color:var(--brand-ink);
+  font-size:11.5px;
+  font-weight:800;
+  letter-spacing:.04em;
+}
+.pw-title{ margin:10px 44px 6px 0; font-size:23px; font-weight:800; letter-spacing:-0.03em; line-height:1.22; }
+.pw-sub{ font-size:13px; color:var(--muted); line-height:1.55; overflow-wrap:anywhere; }
+.pw-result{ display:inline-block; margin-top:8px; padding:8px 12px; border-radius:12px; background:var(--ok-soft); color:var(--ok); font-size:12.5px; font-weight:800; }
+.pw-feats{ list-style:none; margin:14px 0 0; padding:0; display:flex; flex-direction:column; gap:8px; }
+.pw-feats li{ display:flex; align-items:flex-start; gap:9px; font-size:13px; font-weight:600; color:var(--ink-2); line-height:1.45; overflow-wrap:anywhere; }
+.pw-feats svg{ flex:0 0 18px; width:18px; height:18px; margin-top:1px; color:var(--ok); }
+.plan-label{ margin:16px 0 8px; font-size:11.5px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:var(--faint); }
+.plans{ display:flex; flex-direction:column; gap:8px; }
+.plan{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  width:100%;
+  padding:12px 13px;
+  border-radius:18px;
+  border:1.5px solid var(--line);
+  background:var(--surface);
+  text-align:left;
+  cursor:pointer;
+  transition:border-color .15s, background .15s, box-shadow .15s;
+}
+.plan.on{ border-color:var(--brand); background:var(--brand-softer); box-shadow:0 0 0 3px var(--brand-soft); }
+.plan-radio{ flex:0 0 20px; width:20px; height:20px; border-radius:50%; border:2px solid var(--line-2); transition:all .15s; }
+.plan.on .plan-radio{ border-color:var(--brand); background:var(--brand); box-shadow:inset 0 0 0 3px var(--surface); }
+.plan-info{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.plan-name{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:14.5px; font-weight:800; letter-spacing:-0.01em; }
+.badge-best{ padding:2px 7px; border-radius:999px; background:var(--accent); color:#fff; font-size:10px; font-weight:800; letter-spacing:.02em; white-space:nowrap; }
+.plan-sub{ font-size:11.5px; color:var(--muted); line-height:1.35; overflow-wrap:anywhere; }
+.plan-price{ flex:0 0 auto; display:flex; flex-direction:column; align-items:flex-end; text-align:right; }
+.plan-price b{ font-size:20px; font-weight:800; letter-spacing:-0.02em; line-height:1.15; }
+.plan-price small{ font-size:10px; font-weight:700; color:var(--muted); white-space:nowrap; }
+.pw-form{ margin-top:14px; }
+.pw-email-label{ display:block; margin-bottom:6px; font-size:12px; font-weight:700; color:var(--muted); }
+.pw-email-row{ display:flex; gap:8px; }
+.pw-email{
+  flex:1;
+  min-width:0;
+  height:48px;
+  padding:0 13px;
+  border-radius:14px;
+  border:1.5px solid var(--line);
+  background:var(--surface-2);
+  color:var(--ink);
+  font-size:14px;
+  font-weight:600;
+}
+.pw-email:focus{ outline:2px solid var(--brand); outline-offset:1px; }
+.pw-email::placeholder{ color:var(--faint); }
+.pw-submit{ flex:0 0 auto; min-height:48px; padding:0 14px; font-size:13.5px; }
+.pw-submit:disabled, .pw-email:disabled{ opacity:.6; cursor:default; }
+.pw-error{ margin-top:6px; font-size:12px; font-weight:700; color:var(--bad); }
+.pw-notified{
+  display:flex;
+  align-items:flex-start;
+  gap:11px;
+  margin-top:14px;
+  padding:13px;
+  border-radius:16px;
+  background:var(--ok-soft);
+  border:1px solid var(--ok-line);
+}
+.pn-ico{ flex:0 0 26px; width:26px; height:26px; color:var(--ok); }
+.pn-ico svg{ width:26px; height:26px; }
+.pw-notified b{ display:block; font-size:14px; font-weight:800; color:var(--ok); }
+.pw-notified p{ margin:2px 0 0; font-size:12.5px; line-height:1.5; color:var(--ink-2); overflow-wrap:anywhere; }
+.pw-note{ margin:12px 0; font-size:11px; line-height:1.5; text-align:center; color:var(--faint); }
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:calc(92px + env(safe-area-inset-bottom));
+  z-index:200;
+  max-width:calc(100vw - 40px);
+  padding:11px 16px;
+  border-radius:999px;
+  background:var(--ink);
+  color:var(--bg);
+  font-size:12.5px;
+  font-weight:800;
+  text-align:center;
+  box-shadow:var(--shadow-lg);
+  opacity:0;
+  pointer-events:none;
+  transform:translate(-50%,12px);
+  transition:opacity .2s, transform .2s;
+}
+.toast.show{ opacity:1; transform:translate(-50%,0); }
+
+/* ---------- desktop niceties ---------- */
+@media (min-width:560px){
+  .overlay{ align-items:center; padding:20px; }
+  .sheet{ border-radius:28px; padding:26px 24px 22px; }
+  .sheet-grab{ display:none; }
+  #app{ padding-left:20px; padding-right:20px; }
+  .topbar{ margin-left:-20px; margin-right:-20px; padding-left:20px; padding-right:20px; }
+}
+
+/* ---------- motion ---------- */
+@keyframes viewIn{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:none; } }
+@keyframes slideUp{ from{ opacity:0; transform:translateY(14px); } to{ opacity:1; transform:none; } }
+@keyframes fadeIn{ from{ opacity:0; } to{ opacity:1; } }
+@keyframes sheetUp{ from{ transform:translateY(36px); opacity:.6; } to{ transform:none; opacity:1; } }
+@keyframes pop{ 0%{ transform:scale(.85); } 60%{ transform:scale(1.06); } 100%{ transform:scale(1); } }
+@keyframes pulse{ 0%{ box-shadow:0 0 0 0 var(--brand); } 70%{ box-shadow:0 0 0 7px transparent; } 100%{ box-shadow:0 0 0 0 transparent; } }
+@keyframes blink{ 50%{ opacity:.55; } }
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+    scroll-behavior:auto !important;
+  }
+}
+
+</style>
+</head>
+<body>
+<noscript><p style="margin:0;padding:28px 20px;text-align:center;font:600 15px system-ui,sans-serif">TOPIK Sprint needs JavaScript. Please enable it and reload.</p></noscript>
+<div id="app"></div>
+<div id="modalRoot"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script id="topik-data" type="application/json">[{"id":"I-01","level":"I","skill":"vocab","format":"blank","text":"주말에 ___에 가서 책을 빌려요.","options":["도서관","시장","공항","병원"],"answer":0,"word":"도서관","roman":"do-seo-gwan","meaning":{"en":"library","vi":"thư viện","ja":"図書館"},"example":{"ko":"도서관에서 친구를 만났어요.","en":"I met my friend at the library.","vi":"Tôi đã gặp bạn ở thư viện.","ja":"図書館で友達に会いました。"},"explain":{"correct":{"en":"You borrow books at the 도서관 (library) — ‘go to the library and borrow books.’","vi":"Bạn mượn sách ở 도서관 (thư viện) — ‘đến thư viện mượn sách’.","ja":"本を借りるのは도서관（図書館）。「図書館に行って本を借ります」となります。"},"wrong":{"en":"시장 is a market (you buy food there), 공항 is an airport, and 병원 is a hospital — none of them lends books.","vi":"시장 là chợ (mua đồ ăn), 공항 là sân bay, 병원 là bệnh viện — đều không phải nơi cho mượn sách.","ja":"시장は市場（食べ物を買う所）、공항は空港、병원は病院。本を借りる所ではありません。"},"tip":{"en":"TOPIK I loves place words: 도서관, 시장, 공항, 병원, 은행, 우체국, 약국. Memorise them with their verbs (책을 빌리다, 표를 사다).","vi":"TOPIK I rất hay hỏi từ chỉ địa điểm: 도서관, 시장, 공항, 병원, 은행, 우체국, 약국. Hãy học kèm động từ đi với nó (책을 빌리다, 표를 사다).","ja":"TOPIK Iでは場所の単語（도서관・시장・공항・병원・은행・우체국・약국）が頻出。動詞とセットで覚えましょう（책을 빌리다、표를 사다）。"}}},{"id":"I-02","level":"I","skill":"vocab","format":"blank","text":"___에 일찍 일어나서 운동을 해요.","options":["아침","점심","저녁","오늘"],"answer":0,"word":"아침","roman":"a-chim","meaning":{"en":"morning","vi":"buổi sáng","ja":"朝"},"example":{"ko":"아침에 일찍 일어나서 운동을 해요.","en":"I get up early in the morning and work out.","vi":"Buổi sáng tôi dậy sớm và tập thể dục.","ja":"朝早く起きて運動をします。"},"explain":{"correct":{"en":"You ‘get up early’, so the time word must be 아침 (morning).","vi":"Bạn ‘dậy sớm’, nên từ chỉ thời gian phải là 아침 (buổi sáng).","ja":"「早く起きる」なので、時を表す語は아침（朝）です。"},"wrong":{"en":"점심 (lunch) and 저녁 (evening) are too late to wake up early. 오늘 (today) can't take the particle 에.","vi":"점심 (buổi trưa) và 저녁 (buổi tối) thì không thể ‘dậy sớm’. 오늘 (hôm nay) không đi với tiểu từ 에.","ja":"점심（昼）・저녁（夕方）では「早く起きる」に合いません。오늘（今日）は에를 붙일 수 없습니다。"},"tip":{"en":"Time words with 에: 아침에, 점심에, 저녁에, 주말에. But 오늘/내일/어제 never take 에.","vi":"Từ thời gian dùng với 에: 아침에, 점심에, 저녁에, 주말에. Nhưng 오늘/내일/어제 không đi với 에.","ja":"에를 붙이는時を表す語：아침에・점심에・저녁에・주말에。ただし오늘・내일・어제には에를 붙이지 않습니다。"}}},{"id":"I-03","level":"I","skill":"vocab","format":"blank","text":"친구와 만나기로 한 ___을 잊어버렸어요.","options":["약속","선물","편지","숙제"],"answer":0,"word":"약속","roman":"yak-sok","meaning":{"en":"promise; appointment","vi":"lời hẹn; lời hứa","ja":"約束"},"example":{"ko":"친구와 만나기로 한 약속을 잊어버렸어요.","en":"I forgot the appointment I'd made to meet my friend.","vi":"Tôi quên mất lời hẹn gặp bạn.","ja":"友達と会う約束を忘れてしまいました。"},"explain":{"correct":{"en":"‘Meet a friend’ → the thing you made and forgot is a 약속 (appointment/promise).","vi":"‘Gặp bạn’ → thứ bạn đã hẹn và quên là 약속 (lời hẹn/lời hứa).","ja":"「友達と会う」→ 忘れたのは약속（約束・待ち合わせ）です。"},"wrong":{"en":"선물 is a gift, 편지 is a letter, 숙제 is homework — you don't ‘make’ them with a friend to meet.","vi":"선물 là quà, 편지 là thư, 숙제 là bài tập — không phải thứ ‘hẹn’ với bạn để gặp.","ja":"선물はプレゼント、편지は手紙、숙제は宿題。友達と会うために‘決める’ものではありません。"},"tip":{"en":"Collocations: 약속을 하다/잡다 (make an appointment), 약속을 지키다 (keep it), 약속을 어기다 (break it).","vi":"Cụm từ đi kèm: 약속을 하다/잡다 (hẹn), 약속을 지키다 (giữ lời hẹn), 약속을 어기다 (thất hẹn).","ja":"コロケーション：약속을 하다/잡다（約束する）、약속을 지키다（守る）、약속을 어기다（破る）。"}}},{"id":"I-04","level":"I","skill":"vocab","format":"blank","text":"우리 집은 지하철역에서 걸어서 5분 거리라서 아주 ___.","options":["가까워요","멀어요","비싸요","좁아요"],"answer":0,"word":"가깝다","roman":"ga-kkap-da","meaning":{"en":"to be close, near","vi":"gần","ja":"近い"},"example":{"ko":"학교가 집에서 가까워요.","en":"The school is close to my home.","vi":"Trường học gần nhà tôi.","ja":"学校は家から近いです。"},"explain":{"correct":{"en":"A 5-minute walk means it is close → 가까워요.","vi":"Đi bộ 5 phút nghĩa là gần → 가까워요.","ja":"徒歩5分なら「近い」→ 가까워요。"},"wrong":{"en":"멀어요 = far (the opposite), 비싸요 = expensive, 좁아요 = narrow/small.","vi":"멀어요 = xa (ngược nghĩa), 비싸요 = đắt, 좁아요 = chật/hẹp.","ja":"멀어요は「遠い」（反対）、비싸요は「高い」、좁아요は「狭い」です。"},"tip":{"en":"Distance / size pairs: 가깝다 ↔ 멀다; 크다 ↔ 작다; 넓다 ↔ 좁다; 비싸다 ↔ 싸다.","vi":"Cặp từ trái nghĩa: 가깝다 ↔ 멀다; 크다 ↔ 작다; 넓다 ↔ 좁다; 비싸다 ↔ 싸다.","ja":"反対語ペア：가깝다↔멀다、크다↔작다、넓다↔좁다、비싸다↔싸다。"}}},{"id":"I-05","level":"I","skill":"vocab","format":"blank","text":"저는 아침마다 우유를 한 잔 ___.","options":["마셔요","먹어요","씻어요","입어요"],"answer":0,"word":"마시다","roman":"ma-si-da","meaning":{"en":"to drink","vi":"uống","ja":"飲む"},"example":{"ko":"매일 아침 커피를 마셔요.","en":"I drink coffee every morning.","vi":"Mỗi sáng tôi đều uống cà phê.","ja":"毎朝コーヒーを飲みます。"},"explain":{"correct":{"en":"You drink (마시다) milk — ‘한 잔’ (a glass) is a strong clue.","vi":"Sữa thì dùng 마시다 (uống) — ‘한 잔’ (một cốc) là gợi ý rõ ràng.","ja":"牛乳は마시다（飲む）。「한 잔（一杯）」がヒントです。"},"wrong":{"en":"먹어요 is eat (for food you chew), 씻어요 is wash, 입어요 is wear (clothes).","vi":"먹어요 là ăn (đồ ăn phải nhai), 씻어요 là rửa, 입어요 là mặc (quần áo).","ja":"먹어요は食べる、씻어요は洗う、입어요は（服を）着るです。"},"tip":{"en":"Drink verbs: 물/우유/커피/주스를 마시다. Medicine is also 먹다 (약을 먹다).","vi":"Động từ uống: 물/우유/커피/주스를 마시다. Thuốc thì dùng 먹다 (약을 먹다).","ja":"飲み物は마시다（물・우유・커피・주스）。薬は먹다（약을 먹다）を使います。"}}},{"id":"I-06","level":"I","skill":"grammar","format":"blank","text":"친구를 학교 ___ 만났어요.","options":["에서","에게","에","으로"],"answer":0,"word":"에서","roman":"e-seo","meaning":{"en":"at / in (where an action happens)","vi":"tại, ở (nơi diễn ra hành động)","ja":"〜で（動作の場所）"},"example":{"ko":"도서관에서 공부해요.","en":"I study at the library.","vi":"Tôi học ở thư viện.","ja":"図書館で勉強します。"},"explain":{"correct":{"en":"에서 marks the place where an action happens: ‘I met my friend at school.’","vi":"에서 đánh dấu nơi diễn ra hành động: ‘Tôi gặp bạn ở trường.’","ja":"에서は動作が行われる場所を表します。「学校で友達に会いました」。"},"wrong":{"en":"에 marks where something exists or a destination (학교에 가요), 에게 means ‘to a person’, 으로 marks direction — none fits ‘meet at school’.","vi":"에 chỉ nơi tồn tại hoặc điểm đến (학교에 가요), 에게 nghĩa ‘cho ai’, 으로 chỉ hướng — đều không hợp với ‘gặp ở trường’.","ja":"에は存在の場所・行き先（학교에 가요）、에게は「人に」、으로は方向。「学校で会う」には合いません。"},"tip":{"en":"Compare: 학교에 있어요 (is at school) vs 학교에서 공부해요 (studies at school).","vi":"So sánh: 학교에 있어요 (ở trường) vs 학교에서 공부해요 (học ở trường).","ja":"比較：학교에 있어요（学校にいる）vs 학교에서 공부해요（学校で勉強する）。"}}},{"id":"I-07","level":"I","skill":"grammar","format":"blank","text":"어제 친구 ___ 같이 영화를 봤어요.","options":["하고","에게","에서","으로"],"answer":0,"word":"하고","roman":"ha-go","meaning":{"en":"with; and","vi":"với; và","ja":"〜と"},"example":{"ko":"친구하고 같이 점심을 먹었어요.","en":"I had lunch with my friend.","vi":"Tôi đã ăn trưa cùng bạn.","ja":"友達と一緒に昼食を食べました。"},"explain":{"correct":{"en":"Noun + 하고 = ‘with (someone)’, matching 같이 (together).","vi":"Danh từ + 하고 = ‘cùng với (ai)’, hợp với 같이 (cùng nhau).","ja":"名詞＋하고は「〜と一緒に」。같이（一緒に）と呼応します。"},"wrong":{"en":"에게 = to a person, 에서 = at (a place), 으로 = toward — none can mean ‘together with my friend’.","vi":"에게 = cho ai, 에서 = tại (nơi), 으로 = hướng về — không từ nào nghĩa ‘cùng với bạn’.","ja":"에게は「人に」、에서は「場所で」、으로は方向。どれも「友達と一緒に」にはなりません。"},"tip":{"en":"‘With’ after a person: 하고 / (이)랑 (casual), 와/과 (formal). 친구하고 = 친구랑 = 친구와.","vi":"‘Cùng với’ sau người: 하고 / (이)랑 (thân mật), 와/과 (trang trọng). 친구하고 = 친구랑 = 친구와.","ja":"人につく「〜と」：하고／(이)랑（くだけた）、와/과（改まった）。친구하고＝친구랑＝친구와。"}}},{"id":"I-08","level":"I","skill":"grammar","format":"blank","text":"비가 오___ 우산을 가져가세요.","options":["니까","어서","고","지만"],"answer":0,"word":"-(으)니까","roman":"(eu)ni-kka","meaning":{"en":"because / so (reason)","vi":"vì / nên (lý do)","ja":"〜から・〜ので（理由）"},"example":{"ko":"늦었으니까 빨리 가요.","en":"It's late, so let's hurry.","vi":"Muộn rồi nên mình đi nhanh thôi.","ja":"遅れたから早く行きましょう。"},"explain":{"correct":{"en":"오 + -니까 = 오니까: ‘because it is raining, take an umbrella.’","vi":"오 + -니까 = 오니까: ‘vì trời mưa nên hãy mang ô.’","ja":"오＋-니까＝오니까。「雨が降るから傘を持って行ってください」。"},"wrong":{"en":"-어서 would become 와서 after 오 (오어서 is wrong); -고 just links two actions, not a reason; -지만 means ‘but’.","vi":"-어서 phải biến thành 와서 sau 오 (오어서 sai); -고 chỉ nối hai hành động, không phải lý do; -지만 nghĩa ‘nhưng’.","ja":"-어서は오に付くと와서になるので오어서は誤り。-고は理由ではなく、-지만は「〜が」。"},"tip":{"en":"Reason endings: -아/어서 (와서, 가서) vs -(으)니까 (오니까, 가니까). Before a suggestion or command like 가져가세요, use -니까.","vi":"Đuôi chỉ lý do: -아/어서 (와서, 가서) và -(으)니까 (오니까, 가니까). Trước câu đề nghị/mệnh lệnh như 가져가세요 thì dùng -니까.","ja":"理由の形：-아/어서（와서・가서）と-(으)니까（오니까・가니까）。가져가세요のような命令・提案の前には-니까を使います。"}}},{"id":"I-09","level":"I","skill":"grammar","format":"blank","text":"여기에서 담배를 ___.","options":["피우지 마세요","피워야 돼요","피울 수 있어요","피우고 싶어요"],"answer":0,"word":"피우지 마세요","roman":"pi-u-ji ma-se-yo","meaning":{"en":"Don't smoke","vi":"Đừng hút thuốc","ja":"吸わないでください"},"example":{"ko":"교실에서는 음악을 크게 틀지 마세요.","en":"Don't play music loudly in the classroom.","vi":"Đừng mở nhạc to trong lớp học.","ja":"教室では音楽を大きくかけないでください。"},"explain":{"correct":{"en":"여기에서 (here) sounds like a rule or a sign → -지 마세요: ‘Don't smoke here.’","vi":"여기에서 (ở đây) như một quy định/biển báo → -지 마세요: ‘Đừng hút thuốc ở đây.’","ja":"여기에서（ここで）はルール・掲示の場面 → -지 마세요「ここでたばこを吸わないでください」。"},"wrong":{"en":"피워야 돼요 = must smoke, 피울 수 있어요 = can smoke, 피우고 싶어요 = want to smoke — all say the opposite.","vi":"피워야 돼요 = phải hút, 피울 수 있어요 = có thể hút, 피우고 싶어요 = muốn hút — đều ngược nghĩa.","ja":"피워야 돼요は「吸わなければ」、피울 수 있어요は「吸える」、피우고 싶어요は「吸いたい」。意味が逆です。"},"tip":{"en":"Sign words: 금연 (no smoking), 주차 금지 (no parking), 미세요/당기세요 (push/pull). -지 마세요 = polite ‘don't’.","vi":"Từ trên biển báo: 금연 (cấm hút thuốc), 주차 금지 (cấm đỗ xe), 미세요/당기세요 (đẩy/kéo). -지 마세요 = ‘đừng’ lịch sự.","ja":"掲示の語：금연（禁煙）、주차 금지（駐車禁止）、미세요/당기세요（押す/引く）。-지 마세요は丁寧な「〜しないでください」。"}}},{"id":"I-10","level":"I","skill":"grammar","format":"blank","text":"저는 매운 음식을 잘 못 먹어요. 그래서 매운 음식을 ___.","options":["먹을 수 없어요","먹을 수 있어요","먹어야 돼요","먹으면 돼요"],"answer":0,"word":"먹을 수 없다","roman":"meo-geul su eop-da","meaning":{"en":"cannot eat","vi":"không thể ăn","ja":"食べられない"},"example":{"ko":"저는 돼지고기를 먹을 수 없어요.","en":"I can't eat pork.","vi":"Tôi không thể ăn thịt heo.","ja":"私は豚肉を食べられません。"},"explain":{"correct":{"en":"‘잘 못 먹어요’ (I can't eat it well) → result: ‘cannot eat’ → 먹을 수 없어요.","vi":"‘잘 못 먹어요’ (không ăn được) → kết quả: ‘không thể ăn’ → 먹을 수 없어요.","ja":"「잘 못 먹어요（うまく食べられない）」→ 結果は「食べられない」먹을 수 없어요。"},"wrong":{"en":"먹을 수 있어요 = can eat (opposite); 먹어야 돼요 = must eat; 먹으면 돼요 = just need to eat.","vi":"먹을 수 있어요 = có thể ăn (ngược nghĩa); 먹어야 돼요 = phải ăn; 먹으면 돼요 = chỉ cần ăn là được.","ja":"먹을 수 있어요は「食べられる」（逆）、먹어야 돼요は「食べなければ」、먹으면 돼요は「食べればいい」。"},"tip":{"en":"-을/ㄹ 수 있다/없다 = can/cannot. 잘 못 + verb also means ‘not good at / can't do well’.","vi":"-을/ㄹ 수 있다/없다 = có thể/không thể. 잘 못 + động từ cũng nghĩa ‘không giỏi / không làm được’.","ja":"-을/ㄹ 수 있다/없다は「できる／できない」。잘 못＋動詞も「苦手・うまくできない」です。"}}},{"id":"I-11","level":"I","skill":"vocab","format":"blank","text":"한국에는 봄, 여름, 가을, 겨울 네 ___이 있어요.","options":["계절","달력","날짜","요일"],"answer":0,"word":"계절","roman":"gye-jeol","meaning":{"en":"season","vi":"mùa","ja":"季節"},"example":{"ko":"한국은 네 계절이 뚜렷해요.","en":"Korea has four distinct seasons.","vi":"Hàn Quốc có bốn mùa rõ rệt.","ja":"韓国は四季がはっきりしています。"},"explain":{"correct":{"en":"봄, 여름, 가을, 겨울 are the four 계절 (seasons).","vi":"Xuân, hạ, thu, đông là bốn 계절 (mùa).","ja":"봄・여름・가을・겨울は四つの계절（季節）です。"},"wrong":{"en":"달력 = a calendar, 날짜 = a date, 요일 = a day of the week — there are not ‘four’ of them.","vi":"달력 = quyển lịch, 날짜 = ngày tháng, 요일 = thứ trong tuần — không phải ‘bốn cái’ như mùa.","ja":"달력はカレンダー、날짜は日付、요일は曜日。「四つ」で数える季節にはなりません。"},"tip":{"en":"Season words with 에: 봄에, 여름에, 가을에, 겨울에. 한국은 사계절이 뚜렷하다 is a classic sentence.","vi":"Từ chỉ mùa đi với 에: 봄에, 여름에, 가을에, 겨울에. ‘한국은 사계절이 뚜렷하다’ là câu kinh điển.","ja":"季節の語＋에：봄에・여름에・가을에・겨울에。「한국은 사계절이 뚜렷하다」は定番の文です。"}}},{"id":"I-12","level":"I","skill":"reading","format":"reading","passage":"[도서관 안내]\n도서관은 오전 9시부터 오후 6시까지 엽니다.\n매주 일요일은 쉽니다.","question":"도서관에 갈 수 없는 날은 언제입니까?","questionI18n":{"en":"On which day can you NOT go to the library?","vi":"Bạn KHÔNG thể đến thư viện vào ngày nào?","ja":"図書館に行くことができない日はいつですか。"},"passageI18n":{"en":"[Library Notice]\nThe library is open from 9 a.m. to 6 p.m.\nIt is closed every Sunday.","vi":"[Thông báo thư viện]\nThư viện mở từ 9 giờ sáng đến 6 giờ chiều.\nThư viện nghỉ vào Chủ nhật hằng tuần.","ja":"【図書館案内】\n図書館は午前9時から午後6時まで開いています。\n毎週日曜日は休みです。"},"options":["일요일","월요일","토요일","수요일"],"answer":0,"word":"일요일","roman":"i-ryo-il","meaning":{"en":"Sunday","vi":"Chủ nhật","ja":"日曜日"},"example":{"ko":"일요일에는 도서관이 문을 닫아요.","en":"The library is closed on Sundays.","vi":"Chủ nhật thư viện đóng cửa.","ja":"日曜日は図書館が閉まっています。"},"explain":{"correct":{"en":"‘매주 일요일은 쉽니다’ = it is closed every Sunday, so Sunday is the day you can't go.","vi":"‘매주 일요일은 쉽니다’ = Chủ nhật hằng tuần nghỉ, nên Chủ nhật là ngày không thể đến.","ja":"「매주 일요일은 쉽니다（毎週日曜日は休み）」→ 行けない日は日曜日です。"},"wrong":{"en":"월요일, 토요일 and 수요일 are not mentioned as closed — the library opens 9 a.m.–6 p.m. on those days.","vi":"월요일, 토요일, 수요일 không bị nhắc là nghỉ — các ngày đó mở từ 9 giờ sáng đến 6 giờ chiều.","ja":"월요일・토요일・수요일は休みとは書かれていません（9時〜18時開館）。"},"tip":{"en":"TOPIK I notice words: 쉽니다 (closed), 엽니다 (opens), 무료 (free), 금지 (prohibited).","vi":"Từ hay gặp trong thông báo TOPIK I: 쉽니다 (nghỉ), 엽니다 (mở), 무료 (miễn phí), 금지 (cấm).","ja":"TOPIK Iの案内文の頻出語：쉽니다（休み）、엽니다（開く）、무료（無料）、금지（禁止）。"}}},{"id":"I-13","level":"I","skill":"reading","format":"reading","passage":"가: 지금 뭐 해요?\n나: 편지를 써요. 내일 친구 생일이에요.\n가: 그래요? 무슨 선물을 할 거예요?\n나: 친구가 좋아하는 꽃을 사 줄 거예요.","question":"이 사람은 내일 무엇을 할 거예요?","questionI18n":{"en":"What will this person do for the birthday?","vi":"Người này sẽ làm gì cho sinh nhật bạn?","ja":"この人は誕生日に何をしますか。"},"passageI18n":{"en":"A: What are you doing now?\nB: I'm writing a letter. Tomorrow is my friend's birthday.\nA: Really? What gift will you give?\nB: I'm going to buy flowers that my friend likes.","vi":"A: Bây giờ bạn đang làm gì?\nB: Tôi đang viết thư. Mai là sinh nhật bạn tôi.\nA: Thật à? Bạn định tặng quà gì?\nB: Tôi sẽ mua hoa mà bạn thích.","ja":"가：今何をしていますか。\n나：手紙を書いています。明日は友達の誕生日です。\n가：そうですか。何のプレゼントをしますか。\n나：友達が好きな花を買ってあげるつもりです。"},"options":["꽃을 살 거예요","편지를 받을 거예요","생일 파티를 할 거예요","친구를 만나지 않을 거예요"],"answer":0,"word":"꽃","roman":"kkot","meaning":{"en":"flower","vi":"hoa","ja":"花"},"example":{"ko":"친구에게 꽃을 선물했어요.","en":"I gave my friend flowers as a gift.","vi":"Tôi đã tặng hoa cho bạn.","ja":"友達に花をプレゼントしました。"},"explain":{"correct":{"en":"‘친구가 좋아하는 꽃을 사 줄 거예요’ — this person will buy flowers for the friend.","vi":"‘친구가 좋아하는 꽃을 사 줄 거예요’ — người đó sẽ mua hoa tặng bạn.","ja":"「친구가 좋아하는 꽃을 사 줄 거예요」— 友達に花を買ってあげるつもりです。"},"wrong":{"en":"The person is writing a letter (not receiving one), no party is mentioned, and they are planning a gift for the friend.","vi":"Người đó đang viết thư (không phải nhận thư), không nhắc đến tiệc, và đang chuẩn bị quà cho bạn.","ja":"手紙は書いているのであって受け取るのではなく、パーティーの話もありません。"},"tip":{"en":"Future -(으)ㄹ 거예요 vs present -아/어요: 편지를 써요 (now) / 꽃을 살 거예요 (plan). Note 사 주다 = buy for someone.","vi":"Tương lai -(으)ㄹ 거예요 khác hiện tại -아/어요: 편지를 써요 (đang làm) / 꽃을 살 거예요 (dự định). 사 주다 = mua cho ai.","ja":"未来の-(으)ㄹ 거예요と現在の-아/어요：편지를 써요（今）／꽃을 살 거예요（予定）。사 주다は「買ってあげる」。"}}},{"id":"I-14","level":"I","skill":"reading","format":"reading","passage":"저는 매일 아침 7시에 일어납니다. 아침을 먹고 학교에 갑니다. 수업은 오전 9시에 시작해서 오후 3시에 끝납니다. 수업이 끝난 후에는 도서관에서 공부를 합니다.","question":"이 사람은 오후에 무엇을 합니까?","questionI18n":{"en":"What does this person do in the afternoon?","vi":"Buổi chiều người này làm gì?","ja":"この人は午後に何をしますか。"},"passageI18n":{"en":"I get up at 7 every morning. I eat breakfast and go to school. Classes start at 9 a.m. and end at 3 p.m. After class, I study at the library.","vi":"Mỗi sáng tôi dậy lúc 7 giờ. Ăn sáng xong tôi đến trường. Tiết học bắt đầu lúc 9 giờ sáng và kết thúc lúc 3 giờ chiều. Sau giờ học, tôi học ở thư viện.","ja":"私は毎朝7時に起きます。朝ごはんを食べて学校へ行きます。授業は午前9時に始まり、午後3時に終わります。授業の後は図書館で勉強します。"},"options":["도서관에서 공부를 합니다","학교에서 수업을 듣습니다","집에서 아침을 먹습니다","아침 7시에 일어납니다"],"answer":0,"word":"끝나다","roman":"kkeut-na-da","meaning":{"en":"to end, to finish","vi":"kết thúc","ja":"終わる"},"example":{"ko":"수업이 3시에 끝나요.","en":"Class ends at 3 o'clock.","vi":"Tiết học kết thúc lúc 3 giờ.","ja":"授業は3時に終わります。"},"explain":{"correct":{"en":"Classes end at 3 p.m.; after class (수업이 끝난 후) this person studies at the library — that is the afternoon activity.","vi":"Tiết học kết thúc lúc 3 giờ chiều; sau giờ học (수업이 끝난 후) người này học ở thư viện — đó là hoạt động buổi chiều.","ja":"授業は午後3時に終わり、その後は図書館で勉強します — これが午後の過ごし方です。"},"wrong":{"en":"Classes run from 9 a.m. to 3 p.m.; eating breakfast and waking up at 7 happen in the morning, not the afternoon.","vi":"Tiết học kéo dài từ 9 giờ sáng đến 3 giờ chiều; ăn sáng và dậy lúc 7 giờ là buổi sáng, không phải buổi chiều.","ja":"授業は9時〜15時。朝食と7時の起床は午前中なので午後ではありません。"},"tip":{"en":"Time order: 아침에 → 오전에 → 수업이 끝난 후에 → 오후에 → 저녁에. -은 후에 = ‘after doing’.","vi":"Trình tự thời gian: 아침에 → 오전에 → 수업이 끝난 후에 → 오후에 → 저녁에. -은 후에 = ‘sau khi’.","ja":"時間の順序：아침에 → 오전에 → 수업이 끝난 후에 → 오후에 → 저녁에。-은 후에は「〜した後で」。"}}},{"id":"I-15","level":"I","skill":"reading","format":"reading","passage":"[시장 안내]\n시장은 오전 8시에 문을 엽니다.\n매주 화요일은 정기 휴일입니다.\n주차장은 오전 7시부터 무료입니다.","question":"이 안내문의 내용과 같은 것을 고르시오.","questionI18n":{"en":"Choose the statement that matches the notice.","vi":"Chọn câu đúng với nội dung thông báo.","ja":"案内文の内容と合うものを選びなさい。"},"passageI18n":{"en":"[Market Notice]\nThe market opens at 8 a.m.\nEvery Tuesday is a regular holiday.\nThe parking lot is free from 7 a.m.","vi":"[Thông báo chợ]\nChợ mở cửa lúc 8 giờ sáng.\nThứ Ba hằng tuần là ngày nghỉ định kỳ.\nBãi đỗ xe miễn phí từ 7 giờ sáng.","ja":"【市場案内】\n市場は午前8時に開きます。\n毎週火曜日は定休日です。\n駐車場は午前7時から無料です。"},"options":["주차장은 돈을 내지 않아도 됩니다","시장은 매주 화요일에도 엽니다","시장은 오전 8시에 문을 닫습니다","주차장은 오전 8시에 엽니다"],"answer":0,"word":"주차장","roman":"ju-cha-jang","meaning":{"en":"parking lot","vi":"bãi đỗ xe","ja":"駐車場"},"example":{"ko":"시장 주차장은 오전 7시부터 무료예요.","en":"The market parking lot is free from 7 a.m.","vi":"Bãi đỗ xe của chợ miễn phí từ 7 giờ sáng.","ja":"市場の駐車場は午前7時から無料です。"},"explain":{"correct":{"en":"무료 (free) means you don't pay → ‘you don't need to pay money’. ✓","vi":"무료 (miễn phí) nghĩa là không phải trả tiền → ‘không cần trả tiền’. ✓","ja":"무료（無料）＝お金を払わなくてよい。✓"},"wrong":{"en":"Tuesday is a holiday (closed), 8 a.m. is when the market OPENS (not closes), and the parking lot opens at 7, not 8.","vi":"Thứ Ba là ngày nghỉ (đóng cửa), 8 giờ sáng là giờ MỞ cửa (không phải đóng), còn bãi xe mở từ 7 giờ chứ không phải 8 giờ.","ja":"火曜日は定休日（休み）、8時は「開く」時間（閉まるではない）、駐車場は7時から（8時ではない）です。"},"tip":{"en":"Notice vocabulary: 정기 휴일 (regular holiday), 무료 (free), 유료 (paid), 문을 열다/닫다 (open/close), 주차장 (parking lot).","vi":"Từ trong thông báo: 정기 휴일 (nghỉ định kỳ), 무료 (miễn phí), 유료 (có phí), 문을 열다/닫다 (mở/đóng cửa), 주차장 (bãi đỗ xe).","ja":"案内文の語：정기 휴일（定休日）、무료（無料）、유료（有料）、문을 열다/닫다（開ける/閉める）、주차장（駐車場）。"}}},{"id":"II-01","level":"II","skill":"vocab","format":"underline","text":"어렵더라도 끝까지 <u>포기하지</u> 마세요.","options":["그만두지","시작하지","잊지","참지"],"answer":0,"word":"포기하다","roman":"po-gi-ha-da","meaning":{"en":"to give up","vi":"từ bỏ","ja":"諦める"},"example":{"ko":"그는 꿈을 포기하지 않았다.","en":"He did not give up on his dream.","vi":"Anh ấy đã không từ bỏ giấc mơ.","ja":"彼は夢を諦めなかった。"},"explain":{"correct":{"en":"포기하다 = to give up. Its closest synonym is 그만두다 (to quit, to stop doing).","vi":"포기하다 = từ bỏ. Từ đồng nghĩa gần nhất là 그만두다 (thôi, dừng lại).","ja":"포기하다は「諦める」。最も近い類義語は그만두다（やめる・断念する）です。"},"wrong":{"en":"시작하다 = to start (the opposite), 잊다 = to forget, 참다 = to hold back/endure.","vi":"시작하다 = bắt đầu (trái nghĩa), 잊다 = quên, 참다 = nhịn/chịu đựng.","ja":"시작하다は「始める」（反対）、잊다は「忘れる」、참다は「我慢する」です。"},"tip":{"en":"TOPIK II synonym pairs: 포기하다↔그만두다, 보존하다↔지키다, 증가하다↔늘다, 감소하다↔줄다.","vi":"Cặp đồng nghĩa TOPIK II: 포기하다↔그만두다, 보존하다↔지키다, 증가하다↔늘다, 감소하다↔줄다.","ja":"TOPIK IIの類義語：포기하다↔그만두다、보존하다↔지키다、증가하다↔늘다、감소하다↔줄다。"}}},{"id":"II-02","level":"II","skill":"vocab","format":"blank","text":"계속되는 가뭄으로 농작물이 ___.","options":["말랐다","불었다","썩었다","얼었다"],"answer":0,"word":"마르다","roman":"ma-reu-da","meaning":{"en":"to dry up","vi":"khô cạn, héo khô","ja":"乾く・枯れる"},"example":{"ko":"가뭄이 계속되어 논이 말랐다.","en":"The drought continued, so the rice paddies dried up.","vi":"Hạn hán kéo dài nên ruộng lúa bị khô nứt.","ja":"干ばつが続いて田んぼが干上がった。"},"explain":{"correct":{"en":"가뭄 (drought) makes crops dry up → 말랐다 (past of 마르다).","vi":"가뭄 (hạn hán) làm hoa màu khô héo → 말랐다 (quá khứ của 마르다).","ja":"가뭄（干ばつ）で農作物が乾く → 말랐다（마르다の過去形）。"},"wrong":{"en":"불다 = to blow/swell, 썩다 = to rot, 얼다 = to freeze — none is the result of a drought.","vi":"불다 = thổi/phồng lên, 썩다 = thối rữa, 얼다 = đóng băng — đều không phải hậu quả của hạn hán.","ja":"불다は「吹く・膨らむ」、썩다は「腐る」、얼다は「凍る」。干ばつの結果ではありません。"},"tip":{"en":"Weather + result: 가뭄 → 마르다, 홍수 → 잠기다, 한파 → 얼다, 태풍 → 쓰러지다.","vi":"Thời tiết + kết quả: 가뭄 → 마르다, 홍수 → 잠기다, 한파 → 얼다, 태풍 → 쓰러지다.","ja":"天候＋結果：가뭄→마르다、홍수→잠기다（浸かる）、한파→얼다、태풍→쓰러지다（倒れる）。"}}},{"id":"II-03","level":"II","skill":"vocab","format":"blank","text":"그동안 노력한 것이 모두 ___이 되어 버렸다.","options":["물거품","밑거름","첫걸음","불씨"],"answer":0,"word":"물거품","roman":"mul-geo-pum","meaning":{"en":"bubble; something that comes to nothing","vi":"bọt nước; tan thành mây khói","ja":"水の泡"},"example":{"ko":"오랜 준비가 물거품이 되었다.","en":"Long preparations came to nothing.","vi":"Công sức chuẩn bị lâu dài đã tan thành mây khói.","ja":"長い準備が水の泡になった。"},"explain":{"correct":{"en":"‘물거품이 되다’ is an idiom: hard work ‘turns into bubbles’ = comes to nothing.","vi":"‘물거품이 되다’ là thành ngữ: công sức ‘hóa thành bọt nước’ = tan thành mây khói.","ja":"「물거품이 되다」は慣用表現で、努力が「水の泡になる」＝無駄になるという意味です。"},"wrong":{"en":"밑거름 = foundation/fertiliser (positive), 첫걸음 = first step, 불씨 = ember/spark — none means losing everything.","vi":"밑거름 = nền tảng/phân bón (tích cực), 첫걸음 = bước đầu tiên, 불씨 = đốm lửa — đều không có nghĩa mất trắng.","ja":"밑거름は土台・肥料（良い意味）、첫걸음は第一歩、불씨は火種。すべてを失う意味にはなりません。"},"tip":{"en":"Idioms with 되다: 물거품이 되다 (wasted), 밑거름이 되다 (becomes a foundation), 불씨가 되다 (becomes a spark).","vi":"Thành ngữ với 되다: 물거품이 되다 (mất trắng), 밑거름이 되다 (làm nền tảng), 불씨가 되다 (thành mồi lửa).","ja":"되다がつく慣用句：물거품이 되다（無駄になる）、밑거름이 되다（土台になる）、불씨가 되다（火種になる）。"}}},{"id":"II-04","level":"II","skill":"vocab","format":"blank","text":"이번 행사에는 예상보다 많은 사람이 몰려서 준비한 물품이 ___ 모자랐다.","options":["턱없이","넉넉히","간신히","비로소"],"answer":0,"word":"턱없이","roman":"teo-geop-si","meaning":{"en":"far too much; utterly (short of)","vi":"thiếu trầm trọng, quá đỗi","ja":"到底（足りない）・あまりにも"},"example":{"ko":"학생 수에 비해 교실이 턱없이 부족하다.","en":"Compared with the number of students, there are far too few classrooms.","vi":"So với số học sinh, phòng học thiếu trầm trọng.","ja":"生徒の数に比べて教室が到底足りない。"},"explain":{"correct":{"en":"More people came than expected → the supplies were ‘far short’ → 턱없이 모자랐다.","vi":"Nhiều người đến hơn dự kiến → vật phẩm ‘thiếu trầm trọng’ → 턱없이 모자랐다.","ja":"予想より人が集まった → 物資が「到底足りない」→ 턱없이 모자랐다。"},"wrong":{"en":"넉넉히 = generously (opposite of short), 간신히 = barely, 비로소 = only then.","vi":"넉넉히 = dư dả (trái nghĩa), 간신히 = chật vật, 비로소 = mãi mới.","ja":"넉넉히は「たっぷり」（逆の意味）、간신히は「やっと」、비로소は「ようやく」です。"},"tip":{"en":"Degree adverbs: 턱없이 부족하다, 몹시, 무척, 다소, 비교적, 겨우/간신히.","vi":"Phó từ mức độ: 턱없이 부족하다, 몹시, 무척, 다소, 비교적, 겨우/간신히.","ja":"程度の副詞：턱없이 부족하다、몹시、무척、다소、비교적、겨우/간신히。"}}},{"id":"II-05","level":"II","skill":"vocab","format":"blank","text":"그는 아무리 어려운 일이 생겨도 ___ 해결하려고 노력했다.","options":["스스로","도리어","우연히","벌써"],"answer":0,"word":"스스로","roman":"seu-seu-ro","meaning":{"en":"on one's own; by oneself","vi":"tự mình","ja":"自ら・自分で"},"example":{"ko":"이 문제는 제가 스스로 해결했어요.","en":"I solved this problem on my own.","vi":"Tôi đã tự mình giải quyết vấn đề này.","ja":"この問題は自分で解決しました。"},"explain":{"correct":{"en":"He tried to solve it ‘by himself’ no matter how hard it was → 스스로.","vi":"Anh ấy cố ‘tự mình’ giải quyết dù khó đến đâu → 스스로.","ja":"どんなに難しくても「自分で」解決しようとした → 스스로。"},"wrong":{"en":"도리어 = rather/on the contrary, 우연히 = by chance, 벌써 = already.","vi":"도리어 = ngược lại, 우연히 = tình cờ, 벌써 = đã… rồi.","ja":"도리어は「かえって」、우연히は「偶然」、벌써は「もう・すでに」です。"},"tip":{"en":"스스로 vs 혼자: 스스로 = by one's own will or effort; 혼자 = alone (no one else).","vi":"스스로 vs 혼자: 스스로 = tự bản thân (ý chí/nỗ lực); 혼자 = một mình (không có ai).","ja":"스스로と혼자：스스로は自分の力で、혼자は一人で（他に人がいない）です。"}}},{"id":"II-06","level":"II","skill":"vocab","format":"blank","text":"정부는 이번 사태의 책임을 ___하지 않고 다른 기관에 미루고만 있다.","options":["회피","은폐","모면","방관"],"answer":0,"word":"회피하다","roman":"hoe-pi-ha-da","meaning":{"en":"to avoid, to shirk (responsibility)","vi":"trốn tránh, né tránh","ja":"回避する"},"example":{"ko":"그는 끝까지 책임을 회피하지 않았다.","en":"He did not shirk responsibility until the end.","vi":"Anh ấy đã không trốn tránh trách nhiệm đến cùng.","ja":"彼は最後まで責任を回避しなかった。"},"explain":{"correct":{"en":"책임을 회피하다 = to avoid/shirk responsibility — ‘passed it on to another agency instead of taking it’. ✓","vi":"책임을 회피하다 = trốn tránh trách nhiệm — ‘không nhận mà đùn cho cơ quan khác’. ✓","ja":"책임을 회피하다は「責任を回避する」— 引き受けずに他の機関に押しつけています。✓"},"wrong":{"en":"은폐 = cover up (사실을 은폐하다), 모면 = get out of a difficult situation (위기를 모면하다), 방관 = watch from the sidelines (방관하다).","vi":"은폐 = che giấu (사실을 은폐하다), 모면 = thoát khỏi tình huống khó (위기를 모면하다), 방관 = đứng nhìn (방관하다).","ja":"은폐は「隠蔽」（사실을 은폐하다）、모면は「危機を逃れる」（위기를 모면하다）、방관は「傍観」（방관하다）です。"},"tip":{"en":"한자어 collocations: 책임을 회피하다, 사실을 은폐하다, 위기를 모면하다, 사태를 방관하다.","vi":"Kết hợp Hán-Hàn: 책임을 회피하다, 사실을 은폐하다, 위기를 모면하다, 사태를 방관하다.","ja":"漢字語のコロケーション：책임을 회피하다、사실을 은폐하다、위기를 모면하다、사태를 방관하다。"}}},{"id":"II-07","level":"II","skill":"grammar","format":"blank","text":"늦잠을 자___ 약속에 늦어 버렸다.","options":["는 바람에","는 덕분에","는 반면에","는 대신에"],"answer":0,"word":"-는 바람에","roman":"neun ba-ram-e","meaning":{"en":"because of (an unwanted cause); as a result of","vi":"vì (nguyên nhân xấu bất ngờ)","ja":"〜したせいで"},"example":{"ko":"갑자기 비가 오는 바람에 옷이 젖었어요.","en":"Because it suddenly rained, my clothes got wet.","vi":"Vì trời mưa đột ngột nên quần áo tôi bị ướt.","ja":"急に雨が降ったせいで服がぬれました。"},"explain":{"correct":{"en":"-는 바람에 links an unwanted cause (oversleeping) to a bad result (being late).","vi":"-는 바람에 nối nguyên nhân xấu (ngủ nướng) với kết quả xấu (trễ hẹn).","ja":"-는 바람에は「悪い原因（寝坊）→悪い結果（遅刻）」を結びます。"},"wrong":{"en":"-는 덕분에 = thanks to (good cause), -는 반면에 = whereas, -는 대신에 = instead of.","vi":"-는 덕분에 = nhờ (nguyên nhân tốt), -는 반면에 = trái lại, -는 대신에 = thay vì.","ja":"-는 덕분에は「おかげで」（良い原因）、-는 반면에は「一方で」、-는 대신에は「代わりに」です。"},"tip":{"en":"Cause endings: -는 바람에 (bad), -는 덕분에 (good), -기 때문에 (neutral), -느라고 (my own action caused it).","vi":"Đuôi nguyên nhân: -는 바람에 (xấu), -는 덕분에 (tốt), -기 때문에 (trung tính), -느라고 (do chính hành động của mình).","ja":"原因の形：-는 바람에（悪い）、-는 덕분에（良い）、-기 때문에（中立）、-느라고（自分の行動が原因）。"}}},{"id":"II-08","level":"II","skill":"grammar","format":"blank","text":"그 사람은 인사___ 하지 않고 그냥 가 버렸다.","options":["는커녕","는지","는 데다가","는 셈으로"],"answer":0,"word":"-는커녕","roman":"neun-keo-nyeong","meaning":{"en":"let alone; far from","vi":"chứ đừng nói đến; nói gì đến","ja":"〜どころか"},"example":{"ko":"밥은커녕 물 한 잔도 못 마셨어요.","en":"I couldn't even drink a glass of water, let alone eat a meal.","vi":"Đến một cốc nước tôi còn không uống được, nói gì đến ăn cơm.","ja":"ご飯どころか、水一杯も飲めませんでした。"},"explain":{"correct":{"en":"N는커녕 = ‘let alone N’: he didn't even say hello, let alone anything more.","vi":"N는커녕 = ‘chứ đừng nói đến N’: đến một câu chào cũng không, nói gì đến chuyện khác.","ja":"N는커녕は「Nどころか」。挨拶どころか、そのまま帰ってしまいました。"},"wrong":{"en":"-는지 is an indirect question ending (어디에 가는지), -는 데다가 adds ‘on top of that’, -는 셈으로 is not a standard ending.","vi":"-는지 là đuôi câu hỏi gián tiếp (어디에 가는지), -는 데다가 là ‘hơn nữa’, -는 셈으로 không phải đuôi câu chuẩn.","ja":"-는지は間接疑問の語尾（어디에 가는지）、-는 데다가は「〜のうえに」、-는 셈으로は不自然な形です。"},"tip":{"en":"Patterns: 밥은커녕, 인사는커녕, 칭찬은커녕 비난만 들었다 — the second thing is worse than the first.","vi":"Mẫu: 밥은커녕, 인사는커녕, 칭찬은커녕 비난만 들었다 — vế sau còn tệ hơn vế trước.","ja":"形：밥은커녕、인사는커녕、칭찬은커녕 비난만 들었다 — 後半は前半よりさらに悪いことを表します。"}}},{"id":"II-09","level":"II","skill":"grammar","format":"blank","text":"이 식당은 음식이 맛있___ 가격도 저렴하다.","options":["을 뿐만 아니라","을 뿐이다","는 대신에","어야만 한다"],"answer":0,"word":"-을 뿐만 아니라","roman":"eul ppun-man a-ni-ra","meaning":{"en":"not only ... but also","vi":"không chỉ ... mà còn","ja":"〜だけでなく"},"example":{"ko":"그는 영어를 잘할 뿐만 아니라 일본어도 잘한다.","en":"He not only speaks English well but also speaks Japanese well.","vi":"Anh ấy không chỉ giỏi tiếng Anh mà còn giỏi tiếng Nhật.","ja":"彼は英語が上手なだけでなく、日本語も上手です。"},"explain":{"correct":{"en":"도 (also) adds a second good point, so you need ‘not only … but also’ → 을 뿐만 아니라.","vi":"도 (cũng) thêm ý tốt thứ hai, nên cần ‘không chỉ … mà còn’ → 을 뿐만 아니라.","ja":"도（〜も）で良い点を並べているので「〜だけでなく」→ 을 뿐만 아니라。"},"wrong":{"en":"을 뿐이다 = only do (nothing more), 는 대신에 = instead of, -어야만 한다 = must.","vi":"을 뿐이다 = chỉ (không gì khác), 는 대신에 = thay vì, -어야만 한다 = phải.","ja":"을 뿐이다は「〜だけだ」、는 대신에は「代わりに」、-어야만 한다は「〜しなければならない」です。"},"tip":{"en":"Pair with 도/까지 in the second clause: N뿐만 아니라 N도, -을 뿐만 아니라 -기까지 한다.","vi":"Đi với 도/까지 ở vế sau: N뿐만 아니라 N도, -을 뿐만 아니라 -기까지 한다.","ja":"後半に도/까지を呼応：N뿐만 아니라 N도、-을 뿐만 아니라 -기까지 한다。"}}},{"id":"II-10","level":"II","skill":"grammar","format":"underline","text":"그는 <u>바쁘더라도</u> 매일 운동을 한다.","options":["바빠도","바쁘기 때문에","바쁘는 동안","바쁠수록"],"answer":0,"word":"-더라도","roman":"deo-ra-do","meaning":{"en":"even if; although","vi":"dù ... đi nữa","ja":"たとえ〜ても"},"example":{"ko":"힘들더라도 끝까지 해 봅시다.","en":"Even if it's hard, let's see it through to the end.","vi":"Dù có khó đến đâu, hãy cố làm đến cùng.","ja":"たとえ大変でも、最後までやってみましょう。"},"explain":{"correct":{"en":"-더라도 = ‘even if’ (hypothetical), closest in meaning to -아/어도 (바빠도).","vi":"-더라도 = ‘dù … đi nữa’ (giả định), gần nghĩa nhất với -아/어도 (바빠도).","ja":"-더라도は「たとえ〜ても」という仮定。最も近いのは-아/어도（바빠도）です。"},"wrong":{"en":"-기 때문에 = because (reason), -는 동안 = while (during), -을수록 = the more … the more.","vi":"-기 때문에 = bởi vì (lý do), -는 동안 = trong khi (suốt lúc), -을수록 = càng … càng.","ja":"-기 때문에は「〜ので」、-는 동안は「〜する間」、-을수록は「〜すればするほど」です。"},"tip":{"en":"‘Even if’ family: -더라도, -아/어도, -(으)ㄹ지라도, -(으)ㄴ들. ‘No matter how’ = 아무리.","vi":"Họ ‘dù …’: -더라도, -아/어도, -(으)ㄹ지라도, -(으)ㄴ들. ‘Dù thế nào’ = 아무리.","ja":"「たとえ〜ても」の仲間：-더라도、-아/어도、-(으)ㄹ지라도、-(으)ㄴ들。「どんなに」＝아무리。"}}},{"id":"II-11","level":"II","skill":"reading","format":"reading","passage":"우리는 보통 실패를 나쁜 것으로 생각한다. 그러나 실패를 통해 새로운 것을 배우기도 한다. 그래서 실패를 ___ 않고 도전을 계속하는 것이 중요하다.","question":"빈칸에 들어갈 말로 가장 알맞은 것을 고르시오.","questionI18n":{"en":"Choose the phrase that best fits in the blank.","vi":"Chọn từ/cụm từ thích hợp nhất vào chỗ trống.","ja":"空欄に入る最も適切なものを選びなさい。"},"passageI18n":{"en":"We usually think of failure as something bad. But we also learn new things through failure. So it is important to keep taking on challenges without ___ failure.","vi":"Thông thường chúng ta nghĩ thất bại là điều xấu. Nhưng qua thất bại ta cũng học được điều mới. Vì vậy, điều quan trọng là tiếp tục thử thách mà không ___ thất bại.","ja":"私たちはふつう失敗を悪いことだと思う。しかし失敗を通じて新しいことを学ぶこともある。だから失敗を___、挑戦を続けることが大切だ。"},"options":["두려워하지","좋아하지","기억하지","자랑하지"],"answer":0,"word":"두려워하다","roman":"du-ryeo-wo-ha-da","meaning":{"en":"to fear, to be afraid of","vi":"sợ hãi","ja":"恐れる"},"example":{"ko":"실패를 두려워하지 말고 도전하세요.","en":"Don't be afraid of failure — give it a try.","vi":"Đừng sợ thất bại, hãy thử thách.","ja":"失敗を恐れずに挑戦してください。"},"explain":{"correct":{"en":"The passage says failure teaches us something, so we should keep challenging ourselves without fearing it → 두려워하지 않고.","vi":"Đoạn văn nói thất bại dạy ta điều mới, nên cần tiếp tục thử thách mà không sợ → 두려워하지 않고.","ja":"失敗から学べるのだから恐れずに挑戦し続けるべきだという流れ → 두려워하지 않고。"},"wrong":{"en":"좋아하지 (not liking), 기억하지 (not remembering), 자랑하지 (not boasting) don't lead to ‘keep challenging’.","vi":"좋아하지 (không thích), 기억하지 (không nhớ), 자랑하지 (không khoe) đều không dẫn đến ‘tiếp tục thử thách’.","ja":"좋아하지（好きではない）、기억하지（覚えない）、자랑하지（自慢しない）は「挑戦を続ける」につながりません。"},"tip":{"en":"Signal words: 그러나 (but) → opposite idea; 그래서 (so) → conclusion. Read the blank back into the conclusion.","vi":"Từ báo hiệu: 그러나 (nhưng) → ý trái ngược; 그래서 (vì vậy) → kết luận. Thay đáp án vào câu kết luận để đọc lại.","ja":"つなぎ語：그러나（しかし）→逆の内容、그래서（だから）→結論。結論に空欄を戻して読むのがコツです。"}}},{"id":"II-12","level":"II","skill":"reading","format":"reading","passage":"최근 많은 회사가 직원들의 재택근무를 허용하고 있다. 재택근무는 출퇴근 시간을 아낄 수 있고 일과 가정의 균형을 맞추는 데 도움이 된다. 그러나 동료와의 소통이 줄어들어 팀워크가 약해질 수 있다는 문제도 있다.","question":"이 글의 중심 생각으로 가장 알맞은 것을 고르시오.","questionI18n":{"en":"Choose the main idea of the passage.","vi":"Chọn ý chính của đoạn văn.","ja":"この文章の中心となる考えに最も合うものを選びなさい。"},"passageI18n":{"en":"Many companies now allow employees to work from home. Remote work saves commute time and helps balance work and family. However, there is also the problem that reduced communication with colleagues can weaken teamwork.","vi":"Gần đây nhiều công ty cho phép nhân viên làm việc tại nhà. Làm tại nhà giúp tiết kiệm thời gian đi lại và cân bằng công việc với gia đình. Tuy nhiên cũng có vấn đề là giao tiếp với đồng nghiệp giảm đi khiến tinh thần đồng đội có thể yếu đi.","ja":"最近、多くの会社が社員の在宅勤務を認めている。在宅勤務は通勤時間を節約でき、仕事と家庭の両立に役立つ。しかし同僚との交流が減り、チームワークが弱まるという問題もある。"},"options":["재택근무는 장점과 단점이 모두 있다","재택근무는 팀워크를 강하게 만든다","회사들은 재택근무를 금지해야 한다","직원들은 출퇴근 시간을 아끼고 싶지 않다"],"answer":0,"word":"재택근무","roman":"jae-taek-geun-mu","meaning":{"en":"working from home; remote work","vi":"làm việc tại nhà","ja":"在宅勤務"},"example":{"ko":"재택근무 덕분에 출퇴근 시간을 아낄 수 있어요.","en":"Thanks to remote work, I can save my commute time.","vi":"Nhờ làm việc tại nhà, tôi tiết kiệm được thời gian đi lại.","ja":"在宅勤務のおかげで通勤時間を節約できます。"},"explain":{"correct":{"en":"The passage gives advantages (saved commute, work–family balance) and then a disadvantage (weaker teamwork) — both sides → ‘pros and cons’.","vi":"Đoạn văn nêu ưu điểm (tiết kiệm thời gian đi lại, cân bằng công việc – gia đình) rồi nêu nhược điểm (tinh thần đồng đội yếu đi) — cả hai mặt → ‘ưu và nhược điểm’.","ja":"文章は利点（通勤時間の節約・仕事と家庭の両立）と欠点（チームワークの弱体化）の両方を挙げています → 「長所も短所もある」。"},"wrong":{"en":"Teamwork gets weaker (not stronger), no ban is mentioned, and employees do save commute time (they don't dislike it).","vi":"Tinh thần đồng đội yếu đi (không phải mạnh lên), bài không nói đến việc cấm, còn nhân viên tiết kiệm thời gian đi lại (không phải không muốn).","ja":"チームワークは弱まる（強くなるではない）、禁止の話はなく、通勤時間は節約できる（嫌ではない）と書かれています。"},"tip":{"en":"중심 생각 questions: find the 그러나/하지만 turn — if both sides are given, the answer usually mentions both.","vi":"Câu hỏi ‘ý chính’: tìm chỗ ngoặt 그러나/하지만 — nếu bài nêu cả hai mặt thì đáp án thường nhắc cả hai.","ja":"「中心の考え」問題：그러나/하지만の転換点を見つけ、両面があれば両方に触れる選択肢が正解です。"}}},{"id":"II-13","level":"II","skill":"reading","format":"reading","passage":"서울시는 다음 달부터 한강 공원의 자전거 대여소를 24시간 개방한다고 밝혔다. 그동안 대여소는 오전 9시부터 오후 8시까지만 운영되어 저녁에 운동하는 시민들이 이용하기 어려웠다. 서울시는 대여소를 더 늘리고 안전요원도 추가로 배치할 계획이다.","question":"이 글의 내용과 같은 것을 고르시오.","questionI18n":{"en":"Choose the statement that matches the passage.","vi":"Chọn câu đúng với nội dung đoạn văn.","ja":"この文章の内容と合うものを選びなさい。"},"passageI18n":{"en":"The Seoul city government announced that from next month it will open the Hangang Park bicycle rental stations 24 hours a day. Until now the stations operated only from 9 a.m. to 8 p.m., so citizens who exercise in the evening found them hard to use. The city plans to add more stations and place additional safety staff.","vi":"Chính quyền Seoul thông báo từ tháng sau sẽ mở cửa 24 giờ các trạm cho thuê xe đạp ở công viên Hangang. Trước đây trạm chỉ hoạt động từ 9 giờ sáng đến 8 giờ tối nên người dân tập thể dục buổi tối khó sử dụng. Seoul sẽ tăng thêm trạm và bố trí thêm nhân viên an toàn.","ja":"ソウル市は来月から漢江公園の自転車レンタル所を24時間開放すると発表した。これまでは午前9時から午後8時までしか運営されておらず、夕方に運動する市民には利用しにくかった。市はレンタル所を増やし、安全管理員も追加配置する計画だ。"},"options":["자전거 대여소는 그동안 밤에 이용할 수 없었다","서울시는 대여소 수를 줄일 계획이다","안전요원은 이미 충분해서 더 뽑지 않는다","한강 공원은 다음 달부터 문을 닫는다"],"answer":0,"word":"대여소","roman":"dae-yeo-so","meaning":{"en":"rental station","vi":"trạm cho thuê","ja":"レンタル所"},"example":{"ko":"한강 공원에서 자전거 대여소를 찾았어요.","en":"I found a bike rental station in Hangang Park.","vi":"Tôi đã tìm thấy trạm cho thuê xe đạp ở công viên Hangang.","ja":"漢江公園で自転車のレンタル所を見つけました。"},"explain":{"correct":{"en":"The stations used to close at 8 p.m., so they could not be used at night — that is exactly what the passage says.","vi":"Trước đây trạm đóng lúc 8 giờ tối nên ban đêm không dùng được — đúng với nội dung đoạn văn.","ja":"これまで20時に閉まっていたので夜は使えなかった — これが本文と一致する内容です。"},"wrong":{"en":"The city will ADD stations (not reduce), add safety staff (they are not enough), and the park is OPENING 24 hours (not closing).","vi":"Thành phố sẽ TĂNG thêm trạm (không giảm), bố trí thêm nhân viên (chưa đủ), và công viên MỞ 24 giờ (không đóng cửa).","ja":"市はレンタル所を増やし（減らすではない）、安全管理員も追加（足りているわけではない）、公園は24時間開放（閉鎖ではない）です。"},"tip":{"en":"Check the direction of change: 늘리다↔줄이다, 추가로↔더 이상, 개방하다↔닫다.","vi":"Kiểm tra hướng thay đổi: 늘리다↔줄이다, 추가로↔더 이상, 개방하다↔닫다.","ja":"変化の向きを確認：늘리다↔줄이다、추가로↔더 이상、개방하다↔닫다。"}}},{"id":"II-14","level":"II","skill":"reading","format":"reading","passage":"한국에는 ‘빈 수레가 요란하다’라는 속담이 있다. 이 말은 ___이라는 뜻이다. 실제로 실력이 있는 사람은 말을 많이 하지 않지만, 실력이 없는 사람은 자주 떠들곤 한다.","question":"빈칸에 들어갈 말로 가장 알맞은 것을 고르시오.","questionI18n":{"en":"Choose the sentence that best completes the meaning of the proverb.","vi":"Chọn câu giải thích đúng nghĩa của câu tục ngữ.","ja":"ことわざの意味として空欄に入る最も適切なものを選びなさい。"},"passageI18n":{"en":"In Korea there is a proverb: ‘빈 수레가 요란하다’ (an empty cart rattles loudly). It means ___. In fact, people with real ability don't talk much, but people without ability tend to chatter a lot.","vi":"Ở Hàn Quốc có câu tục ngữ ‘빈 수레가 요란하다’ (xe rỗng kêu to). Câu này có nghĩa là ___. Thực tế người có thực lực không nói nhiều, còn người không có thực lực thì hay nói nhiều.","ja":"韓国には「빈 수레가 요란하다（空の荷車は音が大きい）」ということわざがあります。これは___という意味です。実際に実力のある人はあまり話さず、実力のない人はよくしゃべります。"},"options":["실력이 없는 사람이 오히려 더 떠든다","수레가 비면 소리가 나지 않는다","말을 많이 해야 실력이 좋아진다","조용한 사람은 실력이 없다"],"answer":0,"word":"요란하다","roman":"yo-ran-ha-da","meaning":{"en":"to be noisy; to make a fuss","vi":"ồn ào, rầm rĩ","ja":"騒がしい・大げさだ"},"example":{"ko":"밤에 요란하게 음악을 틀지 마세요.","en":"Don't play music loudly at night.","vi":"Đừng mở nhạc ồn ào vào ban đêm.","ja":"夜に騒がしく音楽をかけないでください。"},"explain":{"correct":{"en":"An empty cart makes the most noise → people with little ability talk the most. The next sentence explains exactly this.","vi":"Xe rỗng kêu to nhất → người ít năng lực nói nhiều nhất. Câu sau giải thích đúng điều này.","ja":"空の荷車ほど音が大きい → 実力のない人ほどよくしゃべる。次の文がまさにその説明です。"},"wrong":{"en":"The other choices contradict the proverb (no sound, talk more = better, quiet = no ability).","vi":"Các đáp án khác trái với tục ngữ (không có tiếng, nói nhiều = giỏi hơn, im lặng = không có thực lực).","ja":"他の選択肢はことわざと逆です（音が出ない、多く話せば実力が上がる、静かな人は実力がない）。"},"tip":{"en":"TOPIK II loves 속담: 빈 수레가 요란하다, 발 없는 말이 천 리 간다 (rumours travel fast), 우물 안 개구리 (a frog in a well).","vi":"TOPIK II hay ra tục ngữ: 빈 수레가 요란하다, 발 없는 말이 천 리 간다 (tin đồn lan nhanh), 우물 안 개구리 (ếch ngồi đáy giếng).","ja":"TOPIK IIはことわざが頻出：빈 수레가 요란하다、발 없는 말이 천 리 간다（噂はすぐ広がる）、우물 안 개구리（井の中の蛙）。"}}},{"id":"II-15","level":"II","skill":"reading","format":"reading","passage":"요즘 사람들은 길을 걸으면서도 스마트폰 화면을 들여다본다. 식사할 때도 가족과 대화하기보다는 각자 휴대전화를 보는 경우가 많다. 편리함을 가져온 기술이 오히려 사람들 사이의 대화를 멀어지게 하고 있는 것이다.","question":"이 글에서 말하고자 하는 것은?","questionI18n":{"en":"What is the passage trying to say?","vi":"Đoạn văn muốn nói điều gì?","ja":"この文章で言いたいことは何ですか。"},"passageI18n":{"en":"These days people look at their smartphone screens even while walking. At meals, too, they often each look at their own phone instead of talking with family. Technology that brought convenience is, rather, making conversation between people grow more distant.","vi":"Ngày nay người ta vừa đi vừa nhìn màn hình điện thoại. Khi ăn cơm cũng vậy, nhiều người mỗi người xem điện thoại của mình thay vì trò chuyện với gia đình. Công nghệ mang lại tiện lợi lại đang khiến cuộc trò chuyện giữa người với người xa cách dần.","ja":"最近の人々は歩きながらもスマートフォンの画面を見ている。食事のときも家族と話すより、それぞれ携帯電話を見る場合が多い。便利さをもたらした技術が、かえって人々の間の会話を遠ざけているのだ。"},"options":["스마트폰 사용이 사람들 사이의 대화를 줄이고 있다","스마트폰이 없으면 생활이 불편해진다","가족과 함께 식사하는 시간을 늘려야 한다","길을 걸을 때는 음악을 듣지 않는 것이 좋다"],"answer":0,"word":"멀어지다","roman":"meo-reo-ji-da","meaning":{"en":"to grow apart; to become distant","vi":"xa cách dần, xa ra","ja":"遠ざかる"},"example":{"ko":"기술이 발달할수록 사람들은 서로 멀어지고 있다.","en":"As technology advances, people are growing further apart.","vi":"Công nghệ càng phát triển, con người càng xa cách nhau.","ja":"技術が発達するほど、人々は互いに遠ざかっています。"},"explain":{"correct":{"en":"The last sentence sums it up: technology is making conversation between people grow distant → smartphone use is reducing conversation.","vi":"Câu cuối tóm lại: công nghệ đang làm cuộc trò chuyện giữa người xa cách dần → việc dùng điện thoại đang làm giảm trò chuyện.","ja":"最後の文がまとめ：技術が人々の会話を遠ざけている → スマホの使用が会話を減らしている、が答えです。"},"wrong":{"en":"Inconvenience without phones, eating together more, and not listening to music are not what the writer says.","vi":"Bất tiện khi không có điện thoại, tăng thời gian ăn cơm cùng gia đình, hay không nghe nhạc khi đi bộ đều không phải điều tác giả nói.","ja":"スマホがないと不便、家族との食事を増やす、歩くときは音楽を聴かない、は筆者が言っていることではありません。"},"tip":{"en":"Topic questions: the author's claim usually sits in the first or last sentence. ‘오히려’ (on the contrary) flags the key turn.","vi":"Câu hỏi chủ đề: ý của tác giả thường nằm ở câu đầu hoặc câu cuối. ‘오히려’ (ngược lại) đánh dấu bước ngoặt quan trọng.","ja":"主題問題：筆者の主張は最初か最後の文にあります。「오히려（かえって）」が重要な転換の合図です。"}}}]</script>
+<script id="topik-ui" type="application/json">{"en":{"nav_study":"Study","nav_review":"Review","nav_stats":"Progress","home_kicker":"No sign-up needed · Try 10 real TOPIK questions","home_title":"Pass TOPIK, one sprint a day.","home_sub":"Real exam-style vocabulary, grammar and reading — with instant explanations in English.","level_label":"Your level","mode_label":"Choose a mode","lvl1_sub":"Beginner · Lv. 1–2","lvl1_desc":"Daily-life words, basic particles, short reading","lvl2_sub":"Intermediate–Advanced · Lv. 3–6","lvl2_desc":"High-frequency words, key grammar patterns, longer reading","lvl_questions":"15 questions","mode_exam_title":"Exam Mode","mode_exam_desc":"10 questions against the clock. Answers and explanations open at the end, with your estimated level.","mode_exam_meta":"10 Q · {time} timer","mode_study_title":"Study Mode","mode_study_desc":"All 15 questions, no timer. Instant feedback and full explanations after every question.","mode_study_meta":"15 Q · no timer","mode_review_title":"Review Deck","mode_review_desc":"Spaced-repetition flashcards for words you missed or flagged. They come back at the right moment.","mode_review_none":"No cards yet","mode_review_due":"{n} due now","mode_review_cards":"{n} cards in deck","planner_title":"When is your TOPIK test?","planner_help":"Set your test date and we'll turn it into a daily word target.","planner_plan":"D-{d} · {n} words a day for TOPIK {lvl}","planner_today":"Test day today — good luck! 🍀","planner_past":"Pick a date after today.","planner_clear":"Clear","disclaimer":"TOPIK Sprint is an independent study tool — not affiliated with NIIED or the official TOPIK.","unlock_cta":"Unlock Full 1,500+ Words","back":"Back","q_of":"Question {i} of {n}","skill_vocab":"Vocabulary","skill_grammar":"Grammar","skill_reading":"Reading","instr_vocab":"Choose the word that fits the blank.","instr_grammar":"Choose the ending that fits the blank.","instr_synonym":"Choose the word closest in meaning to the underlined word.","instr_grammar_syn":"Choose the expression closest in meaning to the underlined part.","flag":"Review again","flagged":"Saved for review","listen":"Listen","correct_title":"Correct!","wrong_title":"Not quite","your_answer":"Your answer","correct_answer":"Answer","meaning_label":"Meaning","example_label":"Example","translation_label":"Translation","why_correct":"Why it's right","why_wrong":"Why the others are wrong","tip_label":"Exam tip","next":"Next question","see_result":"See results","skip":"Skip","exam_hint":"Pick an answer — explanations open after the set.","added_toast":"Added to your review deck","already_deck_toast":"Already in your review deck","removed_toast":"Removed from your review deck","tts_no":"Audio isn't available on this device.","time_up_toast":"Time's up!","res_kicker":"Set complete","res_title":"Nice sprint!","res_score_line":"{c} of {n} correct","res_accuracy":"Accuracy","res_time":"Time","res_avg":"per question","res_est_label":"Estimated level","res_est_note_exam":"Based on accuracy and pace on this 10-question set — not an official TOPIK score.","res_est_note_study":"Based on accuracy on this study set. Try Exam Mode for a timed estimate.","est_I_10":"Level 2 Pace — TOPIK I mastered","est_I_8":"Level 2 Pace","est_I_6":"Level 1–2 Pace — almost there","est_I_0":"Level 1 Pace — build the basics","est_II_10":"Level 5–6 Pace — exam ready","est_II_8":"Level 4–5 Pace","est_II_6":"Level 3–4 Pace","est_II_4":"Level 3 Pace","est_II_0":"Level 2–3 Pace — review TOPIK I","res_weak":"By skill","res_focus":"Focus next: {skill}","res_balanced":"Balanced across all skills. Keep it up!","res_missed":"Review these words","res_perfect":"Perfect score — nothing to review. 🎉","res_review_btn":"Review {n} missed words","res_retry":"Try again","res_other":"Practice TOPIK {lvl}","res_unlock":"Unlock Full 1,500+ Words","res_exam_lbl":"Exam Mode","res_study_lbl":"Study Mode","res_your_answers":"Your answers","review_title":"Review Deck","review_sub":"Spaced repetition brings each word back just before you would forget it.","review_due":"{n} due now","review_total":"{n} cards in deck","review_progress":"Card {i} of {n}","review_front_hint":"Tap the card to see the meaning","review_reveal":"Show the meaning","review_back_prompt":"How well did you know it?","srs_again":"Again","srs_hard":"Hard","srs_easy":"Easy","srs_again_sub":"10 min","srs_again_toast":"We'll show this card again in this session","srs_next_toast":"Next review: {when}","when_now":"now","when_min":"in {n} min","when_hours":"in {n} h","when_tomorrow":"tomorrow","when_days":"in {n} days","review_done_title":"All caught up for today","review_done_body":"Next card is due {when}. Come back then, or practice the whole deck now.","review_practice":"Practice all {n} cards now","review_empty_title":"Your review deck is empty","review_empty_body":"Miss a question or tap ‘Review again’ in a quiz, and the word lands here automatically.","review_empty_btn":"Take a quiz","review_list_title":"All cards in deck","review_remove":"Remove","review_missed_banner":"Reviewing {n} missed words from your last set","stats_title":"Your Progress","stat_streak":"Day streak","stat_days":"days","stat_answered":"Answered","stat_accuracy":"Accuracy","stat_mastered":"Mastered","stat_deck":"In review","stats_by_level":"By level","stats_by_skill":"By skill","stats_correct_of":"{c} of {a} correct","stats_watch":"Words to watch","stats_watch_empty":"No missed words yet. Keep going!","stats_missed_n":"missed {n}×","stats_exam_label":"Your test day","stats_exam_d":"D-{d}","stats_reset":"Reset all progress","stats_reset_confirm":"Delete your progress, review deck and streak on this device?","stats_empty_note":"Answer a few questions and your stats will show up here.","pw_kicker_cta":"TOPIK Sprint Plus","pw_kicker_done":"Free set complete 🎉","pw_title":"Unlock the full TOPIK Sprint","pw_sub":"1,500+ high-frequency words for TOPIK I & II — with Korean audio, exam-style questions and a plan that counts down to your test day.","pw_f1":"1,500+ words with Korean audio & example sentences","pw_f2":"Every exam-style question type + full mock tests","pw_f3":"Exam-date planner & smart SRS review schedule","pw_f4":"One-time or 3-month pass — you choose","pw_plan_label":"Choose your plan","pw_life":"Lifetime access","pw_life_sub":"Pay once · every word, every level, all future updates","pw_pass":"Exam Pass · 3 months","pw_pass_sub":"Everything you need until test day","pw_best":"Best value","pw_price_life":"$12.99","pw_price_pass":"$8.99","pw_price_life_note":"one-time","pw_price_pass_note":"for 3 months","pw_notify_label":"Be first to know when checkout opens","pw_email_ph":"you@email.com","pw_notify_btn":"Get notified","pw_invalid":"Please enter a valid email address.","pw_sending":"Sending…","pw_send_error":"Couldn't send just now. Please check your connection and try again.","pw_notified_title":"You're on the list!","pw_notified_body":"We'll email {email} the moment TOPIK Sprint opens — with a launch discount.","pw_note":"Checkout via Creem / Gumroad opens soon. No payment is taken in this preview.","pw_later":"Maybe later","pw_close":"Close","pw_done_line":"You scored {c}/{n} on TOPIK {lvl}."},"vi":{"nav_study":"Học","nav_review":"Ôn tập","nav_stats":"Tiến độ","home_kicker":"Không cần đăng ký · Thử 10 câu TOPIK thật","home_title":"Đỗ TOPIK, mỗi ngày một sprint.","home_sub":"Từ vựng, ngữ pháp và đọc hiểu chuẩn đề thi — kèm giải thích tức thì bằng tiếng Việt.","level_label":"Cấp độ của bạn","mode_label":"Chọn chế độ","lvl1_sub":"Sơ cấp · Cấp 1–2","lvl1_desc":"Từ ngữ đời thường, trợ từ cơ bản, đọc hiểu ngắn","lvl2_sub":"Trung – Cao cấp · Cấp 3–6","lvl2_desc":"Từ vựng tần suất cao, mẫu ngữ pháp trọng tâm, đọc hiểu dài","lvl_questions":"15 câu","mode_exam_title":"Chế độ thi thử","mode_exam_desc":"10 câu tính giờ. Đáp án và giải thích mở sau khi nộp bài, kèm dự đoán cấp độ.","mode_exam_meta":"10 câu · {time}","mode_study_title":"Chế độ học tự do","mode_study_desc":"Toàn bộ 15 câu, không tính giờ. Chấm ngay và giải thích đầy đủ sau mỗi câu.","mode_study_meta":"15 câu · không tính giờ","mode_review_title":"Sổ ôn tập SRS","mode_review_desc":"Thẻ ghi nhớ lặp lại ngắt quãng cho những từ bạn sai hoặc đánh dấu. Chúng sẽ quay lại đúng lúc.","mode_review_none":"Chưa có thẻ","mode_review_due":"{n} thẻ đến hạn","mode_review_cards":"{n} thẻ trong sổ","planner_title":"Kỳ thi TOPIK của bạn khi nào?","planner_help":"Nhập ngày thi để quy ra mục tiêu từ vựng mỗi ngày.","planner_plan":"Còn {d} ngày · {n} từ/ngày cho TOPIK {lvl}","planner_today":"Hôm nay thi rồi — chúc may mắn! 🍀","planner_past":"Hãy chọn ngày sau hôm nay.","planner_clear":"Xóa","disclaimer":"TOPIK Sprint là công cụ học độc lập — không liên kết với NIIED hay kỳ thi TOPIK chính thức.","unlock_cta":"Mở khóa toàn bộ 1,500+ từ","back":"Quay lại","q_of":"Câu {i}/{n}","skill_vocab":"Từ vựng","skill_grammar":"Ngữ pháp","skill_reading":"Đọc hiểu","instr_vocab":"Chọn từ điền vào chỗ trống.","instr_grammar":"Chọn dạng ngữ pháp điền vào chỗ trống.","instr_synonym":"Chọn từ gần nghĩa nhất với từ được gạch chân.","instr_grammar_syn":"Chọn cách diễn đạt gần nghĩa nhất với phần được gạch chân.","flag":"Học lại sau","flagged":"Đã lưu để ôn","listen":"Nghe","correct_title":"Chính xác!","wrong_title":"Chưa đúng","your_answer":"Bạn chọn","correct_answer":"Đáp án","meaning_label":"Nghĩa","example_label":"Ví dụ","translation_label":"Bản dịch","why_correct":"Vì sao đúng","why_wrong":"Vì sao các đáp án khác sai","tip_label":"Mẹo làm bài","next":"Câu tiếp theo","see_result":"Xem kết quả","skip":"Bỏ qua","exam_hint":"Hãy chọn đáp án — giải thích sẽ mở sau khi hết bộ đề.","added_toast":"Đã thêm vào sổ ôn tập","already_deck_toast":"Đã có trong sổ ôn tập","removed_toast":"Đã xóa khỏi sổ ôn tập","tts_no":"Thiết bị này không hỗ trợ phát âm thanh.","time_up_toast":"Hết giờ!","res_kicker":"Hoàn thành bộ đề","res_title":"Sprint tuyệt vời!","res_score_line":"Đúng {c}/{n} câu","res_accuracy":"Độ chính xác","res_time":"Thời gian","res_avg":"mỗi câu","res_est_label":"Cấp độ dự đoán","res_est_note_exam":"Dựa trên độ chính xác và tốc độ của 10 câu này — không phải điểm TOPIK chính thức.","res_est_note_study":"Dựa trên độ chính xác của bộ học này. Hãy thử Chế độ thi để có dự đoán kèm tốc độ.","est_I_10":"Nhịp Level 2 — đã vững TOPIK I","est_I_8":"Nhịp Level 2","est_I_6":"Nhịp Level 1–2 — sắp tới rồi","est_I_0":"Nhịp Level 1 — xây nền cơ bản","est_II_10":"Nhịp Level 5–6 — sẵn sàng thi","est_II_8":"Nhịp Level 4–5","est_II_6":"Nhịp Level 3–4","est_II_4":"Nhịp Level 3","est_II_0":"Nhịp Level 2–3 — ôn lại TOPIK I","res_weak":"Theo kỹ năng","res_focus":"Cần tập trung: {skill}","res_balanced":"Cân bằng ở tất cả kỹ năng. Cố lên!","res_missed":"Ôn lại các từ này","res_perfect":"Điểm tuyệt đối — không có gì cần ôn. 🎉","res_review_btn":"Ôn {n} từ làm sai","res_retry":"Làm lại","res_other":"Luyện TOPIK {lvl}","res_unlock":"Mở khóa toàn bộ 1,500+ từ","res_exam_lbl":"Chế độ thi thử","res_study_lbl":"Chế độ học tự do","res_your_answers":"Đáp án của bạn","review_title":"Sổ ôn tập","review_sub":"Lặp lại ngắt quãng giúp mỗi từ quay lại đúng lúc bạn sắp quên.","review_due":"{n} thẻ đến hạn","review_total":"{n} thẻ trong sổ","review_progress":"Thẻ {i}/{n}","review_front_hint":"Chạm vào thẻ để xem nghĩa","review_reveal":"Xem nghĩa","review_back_prompt":"Bạn nhớ từ này đến đâu?","srs_again":"Quên","srs_hard":"Khó","srs_easy":"Dễ","srs_again_sub":"10 phút","srs_again_toast":"Thẻ này sẽ quay lại trong phiên này","srs_next_toast":"Lần ôn tới: {when}","when_now":"bây giờ","when_min":"sau {n} phút","when_hours":"sau {n} giờ","when_tomorrow":"ngày mai","when_days":"sau {n} ngày","review_done_title":"Hôm nay đã ôn xong","review_done_body":"Thẻ tiếp theo đến hạn {when}. Quay lại lúc đó, hoặc ôn lại toàn bộ sổ ngay.","review_practice":"Ôn lại toàn bộ {n} thẻ ngay","review_empty_title":"Sổ ôn tập đang trống","review_empty_body":"Khi làm sai hoặc bấm ‘Học lại sau’ trong bài kiểm tra, từ đó sẽ tự động vào đây.","review_empty_btn":"Làm bài kiểm tra","review_list_title":"Tất cả thẻ trong sổ","review_remove":"Xóa","review_missed_banner":"Đang ôn {n} từ làm sai của bộ vừa rồi","stats_title":"Tiến độ của bạn","stat_streak":"Chuỗi ngày học","stat_days":"ngày","stat_answered":"Câu đã làm","stat_accuracy":"Độ chính xác","stat_mastered":"Đã thuộc","stat_deck":"Đang ôn","stats_by_level":"Theo cấp độ","stats_by_skill":"Theo kỹ năng","stats_correct_of":"Đúng {c}/{a}","stats_watch":"Từ cần chú ý","stats_watch_empty":"Chưa có từ nào làm sai. Cố lên!","stats_missed_n":"sai {n} lần","stats_exam_label":"Ngày thi của bạn","stats_exam_d":"còn {d} ngày","stats_reset":"Xóa toàn bộ tiến độ","stats_reset_confirm":"Xóa tiến độ, sổ ôn tập và chuỗi ngày học trên thiết bị này?","stats_empty_note":"Hãy làm vài câu hỏi để xem thống kê ở đây.","pw_kicker_cta":"TOPIK Sprint Plus","pw_kicker_done":"Hoàn thành bộ miễn phí 🎉","pw_title":"Mở khóa toàn bộ TOPIK Sprint","pw_sub":"Hơn 1,500 từ tần suất cao cho TOPIK I & II — kèm audio tiếng Hàn, câu hỏi chuẩn đề thi và kế hoạch đếm ngược đến ngày thi.","pw_f1":"1,500+ từ kèm audio tiếng Hàn & câu ví dụ","pw_f2":"Đủ mọi dạng câu chuẩn đề thi + đề thi thử đầy đủ","pw_f3":"Bộ lập kế hoạch theo ngày thi & lịch ôn SRS thông minh","pw_f4":"Trả một lần hoặc vé 3 tháng — bạn chọn","pw_plan_label":"Chọn gói của bạn","pw_life":"Mở khóa vĩnh viễn","pw_life_sub":"Trả một lần · toàn bộ từ, mọi cấp độ, cập nhật về sau","pw_pass":"Vé ôn thi · 3 tháng","pw_pass_sub":"Đủ dùng đến ngày thi","pw_best":"Đáng nhất","pw_price_life":"$12.99","pw_price_pass":"$8.99","pw_price_life_note":"một lần","pw_price_pass_note":"cho 3 tháng","pw_notify_label":"Là người đầu tiên biết khi mở thanh toán","pw_email_ph":"email@cua-ban.com","pw_notify_btn":"Nhận thông báo","pw_invalid":"Vui lòng nhập địa chỉ email hợp lệ.","pw_sending":"Đang gửi…","pw_send_error":"Không thể gửi lúc này. Vui lòng kiểm tra kết nối và thử lại.","pw_notified_title":"Đã ghi tên bạn vào danh sách!","pw_notified_body":"Chúng tôi sẽ gửi email tới {email} ngay khi TOPIK Sprint mở bán — kèm ưu đãi ra mắt.","pw_note":"Thanh toán qua Creem / Gumroad sẽ sớm mở. Bản xem trước này không thu tiền.","pw_later":"Để sau","pw_close":"Đóng","pw_done_line":"Bạn được {c}/{n} câu ở TOPIK {lvl}."},"ja":{"nav_study":"学習","nav_review":"復習","nav_stats":"記録","home_kicker":"登録不要 · 本物のTOPIK問題を10問体験","home_title":"1日1スプリントでTOPIK合格へ。","home_sub":"本番形式の単語・文法・読解を、日本語の即時解説つきで。","level_label":"あなたのレベル","mode_label":"モードを選ぶ","lvl1_sub":"初級 · 1〜2級","lvl1_desc":"日常生活の語彙、基本の助詞、短い読解","lvl2_sub":"中級〜上級 · 3〜6級","lvl2_desc":"頻出語彙、重要文法、長めの読解","lvl_questions":"15問","mode_exam_title":"実戦モード","mode_exam_desc":"10問のタイムアタック。答え合わせと解説は終了後に、推定レベルと一緒に表示。","mode_exam_meta":"10問 · {time}タイマー","mode_study_title":"学習モード","mode_study_desc":"全15問・時間制限なし。1問ごとに即時採点と詳しい解説。","mode_study_meta":"15問 · 時間制限なし","mode_review_title":"復習デッキ（SRS）","mode_review_desc":"間違えた語・あとで復習と印を付けた語を間隔反復フラッシュカードで。適切なタイミングで再出題。","mode_review_none":"カードなし","mode_review_due":"復習待ち {n}枚","mode_review_cards":"デッキ {n}枚","planner_title":"TOPIKの試験日はいつですか？","planner_help":"試験日を入れると1日の単語目標に換算します。","planner_plan":"D-{d} · TOPIK {lvl}は1日{n}語","planner_today":"今日が試験日 — がんばって！🍀","planner_past":"今日より後の日付を選んでください。","planner_clear":"クリア","disclaimer":"TOPIK Sprintは独立した学習ツールであり、NIIEDや公式TOPIKとは関係ありません。","unlock_cta":"1,500+語をすべて解放","back":"戻る","q_of":"第{i}問／{n}問","skill_vocab":"語彙","skill_grammar":"文法","skill_reading":"読解","instr_vocab":"空欄に合う語を選びなさい。","instr_grammar":"空欄に合う文法表現を選びなさい。","instr_synonym":"下線部に意味が最も近いものを選びなさい。","instr_grammar_syn":"下線部に意味が最も近い表現を選びなさい。","flag":"あとで復習","flagged":"復習に保存済み","listen":"音声","correct_title":"正解！","wrong_title":"残念、不正解","your_answer":"あなたの解答","correct_answer":"正解","meaning_label":"意味","example_label":"例文","translation_label":"全訳","why_correct":"正解の理由","why_wrong":"他の選択肢が違う理由","tip_label":"試験のポイント","next":"次の問題へ","see_result":"結果を見る","skip":"スキップ","exam_hint":"答えを選んでください — 解説はセット終了後に表示されます。","added_toast":"復習デッキに追加しました","already_deck_toast":"すでに復習デッキにあります","removed_toast":"復習デッキから削除しました","tts_no":"この端末では音声を再生できません。","time_up_toast":"時間切れ！","res_kicker":"セット完了","res_title":"いいスプリント！","res_score_line":"{n}問中{c}問正解","res_accuracy":"正答率","res_time":"所要時間","res_avg":"1問あたり","res_est_label":"推定レベル","res_est_note_exam":"この10問の正答率とペースから算出した目安です（公式スコアではありません）。","res_est_note_study":"この学習セットの正答率からの目安です。ペース込みの推定は実戦モードで。","est_I_10":"レベル2ペース — TOPIK I 合格圏","est_I_8":"レベル2ペース","est_I_6":"レベル1〜2ペース — あと少し","est_I_0":"レベル1ペース — 基礎を固めよう","est_II_10":"レベル5〜6ペース — 試験準備万端","est_II_8":"レベル4〜5ペース","est_II_6":"レベル3〜4ペース","est_II_4":"レベル3ペース","est_II_0":"レベル2〜3ペース — TOPIK I を復習","res_weak":"分野別","res_focus":"次に伸ばすのは：{skill}","res_balanced":"全分野でバランス良好。その調子！","res_missed":"この語を復習","res_perfect":"満点 — 復習するものはありません 🎉","res_review_btn":"間違えた{n}語を復習","res_retry":"もう一度","res_other":"TOPIK {lvl} を練習","res_unlock":"1,500+語をすべて解放","res_exam_lbl":"実戦モード","res_study_lbl":"学習モード","res_your_answers":"解答一覧","review_title":"復習デッキ","review_sub":"間隔反復で、忘れかけた頃にちょうど再出題します。","review_due":"復習待ち {n}枚","review_total":"デッキ {n}枚","review_progress":"カード {i}/{n}","review_front_hint":"カードをタップして意味を見る","review_reveal":"意味を見る","review_back_prompt":"どれくらい覚えていましたか？","srs_again":"もう一度","srs_hard":"難しい","srs_easy":"簡単","srs_again_sub":"10分","srs_again_toast":"このカードはこのセッションで再出題します","srs_next_toast":"次回の復習：{when}","when_now":"今","when_min":"{n}分後","when_hours":"{n}時間後","when_tomorrow":"明日","when_days":"{n}日後","review_done_title":"今日の復習は完了","review_done_body":"次のカードは{when}に復習です。そのときにまた来てください。今すぐデッキ全体を練習することもできます。","review_practice":"全{n}枚をもう一度練習","review_empty_title":"復習デッキは空です","review_empty_body":"問題を間違えたり「あとで復習」を押すと、その語が自動でここに入ります。","review_empty_btn":"クイズを始める","review_list_title":"デッキ内の全カード","review_remove":"削除","review_missed_banner":"直前のセットで間違えた{n}語を復習中","stats_title":"学習の記録","stat_streak":"連続学習","stat_days":"日","stat_answered":"解答数","stat_accuracy":"正答率","stat_mastered":"習得済み","stat_deck":"復習中","stats_by_level":"レベル別","stats_by_skill":"分野別","stats_correct_of":"{a}問中{c}問正解","stats_watch":"要注意の語","stats_watch_empty":"間違えた語はまだありません。その調子！","stats_missed_n":"{n}回ミス","stats_exam_label":"試験日","stats_exam_d":"あと{d}日","stats_reset":"進捗をリセット","stats_reset_confirm":"この端末の進捗・復習デッキ・連続記録を削除しますか？","stats_empty_note":"いくつか問題を解くと、ここに統計が表示されます。","pw_kicker_cta":"TOPIK Sprint Plus","pw_kicker_done":"無料セット完了 🎉","pw_title":"TOPIK Sprint をすべて解放","pw_sub":"TOPIK I & II の頻出語1,500+語 — 韓国語音声、本番形式の問題、試験日までのカウントダウンプランつき。","pw_f1":"1,500+語の韓国語音声＆例文つき","pw_f2":"本番形式の全出題タイプ＋模擬試験","pw_f3":"試験日プランナー＆賢いSRS復習スケジュール","pw_f4":"一回払いまたは3か月パス — 選べます","pw_plan_label":"プランを選ぶ","pw_life":"永久アクセス","pw_life_sub":"1回払い · 全語彙・全レベル・今後の更新込み","pw_pass":"試験パス · 3か月","pw_pass_sub":"試験日まで使い放題","pw_best":"一番お得","pw_price_life":"$12.99","pw_price_pass":"$8.99","pw_price_life_note":"一回払い","pw_price_pass_note":"3か月分","pw_notify_label":"販売開始をいち早く受け取る","pw_email_ph":"you@example.com","pw_notify_btn":"通知を受け取る","pw_invalid":"有効なメールアドレスを入力してください。","pw_sending":"送信中…","pw_send_error":"送信できませんでした。接続を確認して、もう一度お試しください。","pw_notified_title":"リストに登録しました！","pw_notified_body":"TOPIK Sprint の販売開始時に {email} へメールします（ローンチ割引つき）。","pw_note":"Creem / Gumroad での決済は近日公開。このプレビューではお支払いは発生しません。","pw_later":"あとで","pw_close":"閉じる","pw_done_line":"TOPIK {lvl} で {c}/{n} 問正解でした。"}}</script>
+<script>
+/* ==========================================================================
+   TOPIK Sprint — app logic (vanilla JS, fully offline)
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------ data */
+  var DATA = JSON.parse(document.getElementById('topik-data').textContent);
+  var UI = JSON.parse(document.getElementById('topik-ui').textContent);
+
+  /* Deterministically rotate each question's options (seeded by id) so the
+     correct answer is not always the first option. Same order every session. */
+  function seededShuffle(arr, seedStr) {
+    var h = 2166136261 >>> 0;
+    for (var i = 0; i < seedStr.length; i++) {
+      h ^= seedStr.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    var s = h >>> 0;
+    function rnd() {
+      s = (s + 0x6D2B79F5) >>> 0;
+      var t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    }
+    for (var k = arr.length - 1; k > 0; k--) {
+      var j = Math.floor(rnd() * (k + 1));
+      var tmp = arr[k]; arr[k] = arr[j]; arr[j] = tmp;
+    }
+    return arr;
+  }
+  DATA.forEach(function (q) {
+    if (q.options && q.options.length === 4) {
+      var orig = q.options.slice();
+      var order = seededShuffle([0, 1, 2, 3], 'topik-sprint:' + q.id);
+      q.options = order.map(function (i) { return orig[i]; });
+      q.answer = order.indexOf(q.answer);
+    }
+  });
+
+  var Q = {};
+  DATA.forEach(function (q) { Q[q.id] = q; });
+
+  var LANGS = ['en', 'vi', 'ja'];
+  var LANG_LABEL = { en: 'EN', vi: 'VI', ja: '日本語' };
+  var NUM = ['1', '2', '3', '4'];
+  var DAY = 86400000;
+  var EXAM_SECONDS = { I: 300, II: 420 };
+  var LVL_WORDS = { I: 1500, II: 3000 };
+  var LS_KEY = 'topikSprint.v2';
+  var FORMSUBMIT_URL = 'https://formsubmit.co/ajax/jkim150509@gmail.com';
+  var EST = {
+    I: [
+      { min: 10, key: 'est_I_10' },
+      { min: 8, key: 'est_I_8' },
+      { min: 6, key: 'est_I_6' },
+      { min: 0, key: 'est_I_0' }
+    ],
+    II: [
+      { min: 10, key: 'est_II_10' },
+      { min: 8, key: 'est_II_8' },
+      { min: 6, key: 'est_II_6' },
+      { min: 4, key: 'est_II_4' },
+      { min: 0, key: 'est_II_0' }
+    ]
+  };
+
+  /* ----------------------------------------------------------------- icons */
+  function sv(inner) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + '</svg>';
+  }
+  var ICON = {
+    bolt: sv('<path d="M13 2 4.8 13.4h5.6L9.6 22l8.6-11.6h-5.7L13 2Z" fill="currentColor" stroke="none"/>'),
+    book: sv('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>'),
+    timer: sv('<path d="M9.5 2h5"/><path d="M12 14l3-3"/><circle cx="12" cy="14" r="8"/><path d="M18.5 6.5 20 5"/>'),
+    cards: sv('<rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/>'),
+    chart: sv('<path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/>'),
+    lock: sv('<rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'),
+    speaker: sv('<path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>'),
+    bookmark: sv('<path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.3L5.5 21V4a1 1 0 0 1 1-1z"/>'),
+    check: sv('<path d="M20 6 9 17l-5-5"/>'),
+    checkCircle: sv('<circle cx="12" cy="12" r="9"/><path d="m8.3 12.3 2.6 2.6 4.8-5.3"/>'),
+    x: sv('<path d="M18 6 6 18M6 6l12 12"/>'),
+    arrowRight: sv('<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>'),
+    back: sv('<path d="M19 12H5"/><path d="m11 18-6-6 6-6"/>'),
+    chevronRight: sv('<path d="m9 6 6 6-6 6"/>'),
+    play: sv('<path d="M8 5.5v13l11-6.5-11-6.5z" fill="currentColor" stroke="none"/>'),
+    clock: sv('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+    calendar: sv('<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M16 3v4M8 3v4M3 11h18"/>'),
+    refresh: sv('<path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 4v5h-5"/>'),
+    award: sv('<circle cx="12" cy="8" r="5"/><path d="m8.6 12.6-1.6 9.4 5-3 5 3-1.6-9.4"/>'),
+    flame: sv('<path d="M12 22c4.2 0 7-2.8 7-7 0-3-1.5-5.2-3.6-7 .1 1.8-.5 3-1.5 3.5C14 8 13 5 11 2 10 6 5 8.5 5 15c0 4.2 2.8 7 7 7z"/>'),
+    trash: sv('<path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="m6 7 1 14h10l1-14"/>'),
+    target: sv('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/>')
+  };
+
+  /* --------------------------------------------------------------- helpers */
+  var app = document.getElementById('app');
+  var modalRoot = document.getElementById('modalRoot');
+
+  function now() { return Date.now(); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function dayStr(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function todayStr() { return dayStr(new Date()); }
+  function daysUntil(dateStr) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr || '');
+    if (!m) return null;
+    var target = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    var t = new Date();
+    var today = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+    return Math.round((target.getTime() - today.getTime()) / DAY);
+  }
+  function fmtClock(totalSec) {
+    totalSec = Math.max(0, Math.floor(totalSec || 0));
+    var mm = Math.floor(totalSec / 60);
+    var ss = totalSec % 60;
+    return mm + ':' + pad2(ss);
+  }
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function speakable(w) {
+    return String(w || '').replace(/^\-\s*/, '').replace(/\(으\)/g, '').replace(/[()]/g, '').trim();
+  }
+  function modeLabel(mode) { return mode === 'exam' ? t('res_exam_lbl') : t('res_study_lbl'); }
+  function daysLabel(n) {
+    if (state.lang === 'vi') return n + ' ngày';
+    if (state.lang === 'ja') return n + '日';
+    return n === 1 ? '1 day' : n + ' days';
+  }
+
+  /* ----------------------------------------------------------------- state */
+  function defaultState() {
+    return {
+      v: 2,
+      lang: 'en',
+      level: 'I',
+      examDate: '',
+      deck: {},
+      stats: {
+        answered: 0, correct: 0, streak: 0, lastDay: '', sessions: 0,
+        byLevel: { I: { a: 0, c: 0 }, II: { a: 0, c: 0 } },
+        bySkill: { vocab: { a: 0, c: 0 }, grammar: { a: 0, c: 0 }, reading: { a: 0, c: 0 } }
+      },
+      notified: ''
+    };
+  }
+  function loadState() {
+    var d = defaultState();
+    try {
+      var raw = window.localStorage.getItem(LS_KEY);
+      if (!raw) return d;
+      var s = JSON.parse(raw);
+      if (!s || typeof s !== 'object') return d;
+      d.lang = LANGS.indexOf(s.lang) >= 0 ? s.lang : 'en';
+      d.level = s.level === 'II' ? 'II' : 'I';
+      d.examDate = typeof s.examDate === 'string' ? s.examDate : '';
+      d.deck = s.deck && typeof s.deck === 'object' ? s.deck : {};
+      d.notified = typeof s.notified === 'string' ? s.notified : '';
+      if (s.stats && typeof s.stats === 'object') {
+        var st = s.stats;
+        d.stats.answered = Number(st.answered) || 0;
+        d.stats.correct = Number(st.correct) || 0;
+        d.stats.streak = Number(st.streak) || 0;
+        d.stats.lastDay = typeof st.lastDay === 'string' ? st.lastDay : '';
+        d.stats.sessions = Number(st.sessions) || 0;
+        if (st.byLevel) {
+          ['I', 'II'].forEach(function (lv) {
+            if (st.byLevel[lv]) {
+              d.stats.byLevel[lv].a = Number(st.byLevel[lv].a) || 0;
+              d.stats.byLevel[lv].c = Number(st.byLevel[lv].c) || 0;
+            }
+          });
+        }
+        if (st.bySkill) {
+          ['vocab', 'grammar', 'reading'].forEach(function (k) {
+            if (st.bySkill[k]) {
+              d.stats.bySkill[k].a = Number(st.bySkill[k].a) || 0;
+              d.stats.bySkill[k].c = Number(st.bySkill[k].c) || 0;
+            }
+          });
+        }
+      }
+      // drop deck entries that no longer exist in the question bank
+      Object.keys(d.deck).forEach(function (id) {
+        if (!Q[id] || typeof d.deck[id] !== 'object') { delete d.deck[id]; return; }
+        var c = d.deck[id];
+        c.ease = Number(c.ease) || 2.5;
+        c.interval = Number(c.interval) || 0;
+        c.reps = Number(c.reps) || 0;
+        c.lapses = Number(c.lapses) || 0;
+        c.due = Number(c.due) || 0;
+        c.addedAt = Number(c.addedAt) || 0;
+        c.last = c.last || null;
+        c.reason = c.reason || 'flag';
+      });
+      return d;
+    } catch (e) {
+      return d;
+    }
+  }
+  function save() {
+    try { window.localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) { /* storage may be blocked */ }
+  }
+
+  var state = loadState();
+
+  function t(key, vars) {
+    var dict = UI[state.lang] || UI.en;
+    var s = dict[key];
+    if (s === undefined) s = UI.en[key];
+    if (s === undefined) { console.warn('[TOPIK] missing ui key: ' + key); return key; }
+    if (vars) {
+      for (var k in vars) {
+        if (Object.prototype.hasOwnProperty.call(vars, k)) s = s.split('{' + k + '}').join(String(vars[k]));
+      }
+    }
+    return s;
+  }
+
+  /* --------------------------------------------------------------- runtime */
+  var route = 'home';
+  var quiz = null;
+  var result = null;
+  var review = null;
+  var modal = null;
+  var pendingScroll = false;
+  var lastViewKey = '';
+  var tickHandle = null;
+  var paywallTimer = null;
+  var toastTimer = null;
+
+  /* ----------------------------------------------------------------- toast */
+  function toast(msg) {
+    var el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2300);
+  }
+
+  /* ------------------------------------------------------------------- tts */
+  var koVoice = null;
+  function pickKoVoice() {
+    try {
+      if (!('speechSynthesis' in window)) return null;
+      var vs = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      if (!vs || !vs.length) return null;
+      for (var i = 0; i < vs.length; i++) {
+        if (/^ko([-_]KR)?$/i.test(vs[i].lang)) return vs[i];
+      }
+      for (var j = 0; j < vs.length; j++) {
+        if (/^ko/i.test(vs[j].lang)) return vs[j];
+      }
+      return null;
+    } catch (e) { return null; }
+  }
+  try {
+    if ('speechSynthesis' in window) {
+      koVoice = pickKoVoice();
+      window.speechSynthesis.addEventListener('voiceschanged', function () { koVoice = pickKoVoice(); });
+    }
+  } catch (e) { /* ignore */ }
+
+  function speak(text) {
+    if (!text) return;
+    try {
+      if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+        toast(t('tts_no'));
+        return;
+      }
+      var synth = window.speechSynthesis;
+      synth.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ko-KR';
+      u.rate = 0.88;
+      u.pitch = 1;
+      var v = koVoice || pickKoVoice();
+      if (v) u.voice = v;
+      u.onerror = function (ev) {
+        if (ev && (ev.error === 'canceled' || ev.error === 'interrupted')) return;
+        toast(t('tts_no'));
+      };
+      synth.speak(u);
+    } catch (err) {
+      toast(t('tts_no'));
+    }
+  }
+
+  /* ------------------------------------------------------------- deck / srs */
+  function dueIds() {
+    var n = now();
+    return Object.keys(state.deck)
+      .filter(function (id) { return state.deck[id].due <= n; })
+      .sort(function (a, b) { return state.deck[a].due - state.deck[b].due; });
+  }
+  function addToDeck(id, reason) {
+    if (!Q[id]) return false;
+    var c = state.deck[id];
+    if (c) {
+      if (c.due > now()) c.due = now();
+      save();
+      return false;
+    }
+    state.deck[id] = {
+      ease: 2.5, interval: 0, reps: 0, lapses: 0, due: now(),
+      last: null, addedAt: now(), reason: reason || 'flag'
+    };
+    save();
+    return true;
+  }
+  function toggleFlag(id) {
+    var c = state.deck[id];
+    if (c) {
+      if ((c.reps || 0) === 0 && !c.last) {
+        delete state.deck[id];
+        save();
+        toast(t('removed_toast'));
+      } else {
+        toast(t('already_deck_toast'));
+      }
+    } else {
+      addToDeck(id, 'flag');
+      toast(t('added_toast'));
+    }
+    render();
+  }
+  function gradeCard(id, grade) {
+    var c = state.deck[id];
+    if (!c) return;
+    if (grade === 'again') {
+      c.reps = 0;
+      c.lapses = (c.lapses || 0) + 1;
+      c.interval = 0;
+      c.ease = Math.max(1.3, (c.ease || 2.5) - 0.2);
+      c.due = now() + 10 * 60000;
+      c.last = 'again';
+    } else if (grade === 'hard') {
+      c.interval = c.interval < 1 ? 1 : Math.max(1, Math.round(c.interval * 1.3));
+      c.ease = Math.max(1.3, (c.ease || 2.5) - 0.15);
+      c.due = now() + c.interval * DAY;
+      c.reps = (c.reps || 0) + 1;
+      c.last = 'hard';
+    } else {
+      c.interval = c.interval < 1 ? 3 : Math.max(3, Math.round(c.interval * (c.ease || 2.5)));
+      c.ease = Math.min(2.8, (c.ease || 2.5) + 0.1);
+      c.due = now() + c.interval * DAY;
+      c.reps = (c.reps || 0) + 1;
+      c.last = 'easy';
+    }
+    save();
+  }
+  function previewInterval(id) {
+    var c = state.deck[id] || { interval: 0, ease: 2.5 };
+    var hard = c.interval < 1 ? 1 : Math.max(1, Math.round(c.interval * 1.3));
+    var easy = c.interval < 1 ? 3 : Math.max(3, Math.round(c.interval * (c.ease || 2.5)));
+    return { hard: daysLabel(hard), easy: daysLabel(easy) };
+  }
+  function whenLabel(ts) {
+    var diff = ts - now();
+    if (diff <= 60000) return t('when_now');
+    if (diff < 3600000) return t('when_min', { n: Math.ceil(diff / 60000) });
+    if (diff < DAY) return t('when_hours', { n: Math.round(diff / 3600000) });
+    var d = Math.round(diff / DAY);
+    if (d <= 1) return t('when_tomorrow');
+    return t('when_days', { n: d });
+  }
+  function initReview() {
+    var q = dueIds();
+    return { queue: q, flipped: false, fromMissed: false, total: q.length, reviewed: 0 };
+  }
+
+  /* --------------------------------------------------------------- answers */
+  function recordAnswer(q, ok) {
+    var st = state.stats;
+    st.answered = (st.answered || 0) + 1;
+    if (ok) st.correct = (st.correct || 0) + 1;
+    st.byLevel[q.level].a++;
+    if (ok) st.byLevel[q.level].c++;
+    st.bySkill[q.skill].a++;
+    if (ok) st.bySkill[q.skill].c++;
+    var today = todayStr();
+    if (st.lastDay !== today) {
+      var y = new Date();
+      y.setDate(y.getDate() - 1);
+      st.streak = st.lastDay === dayStr(y) ? (st.streak || 0) + 1 : 1;
+      st.lastDay = today;
+    }
+    save();
+  }
+
+  /* ------------------------------------------------------------------ views */
+  function shell(viewHtml, o) {
+    var due = dueIds().length;
+    var tabs = [
+      { id: 'home', label: t('nav_study'), icon: ICON.book },
+      { id: 'review', label: t('nav_review'), icon: ICON.cards, badge: due },
+      { id: 'stats', label: t('nav_stats'), icon: ICON.chart }
+    ];
+    var tabsHtml = tabs.map(function (tb) {
+      return '<button class="tab ' + (o.activeTab === tb.id ? 'on' : '') + '" data-act="tab" data-tab="' + tb.id + '" aria-current="' + (o.activeTab === tb.id ? 'page' : 'false') + '">' +
+        tb.icon +
+        '<span>' + esc(tb.label) + '</span>' +
+        (tb.badge ? '<span class="tab-badge">' + (tb.badge > 99 ? '99+' : tb.badge) + '</span>' : '') +
+        '</button>';
+    }).join('');
+
+    return '' +
+      '<header class="topbar">' +
+        '<button class="brand" data-act="tab" data-tab="home" aria-label="TOPIK Sprint">' +
+          '<span class="brand-mark">' + ICON.bolt + '</span>' +
+          '<span class="brand-name">TOPIK <em>Sprint</em></span>' +
+        '</button>' +
+        '<div class="lang-switch" role="group" aria-label="Language">' +
+          LANGS.map(function (l) {
+            return '<button class="lang-btn ' + (state.lang === l ? 'on' : '') + '" data-act="lang" data-lang="' + l + '" aria-pressed="' + (state.lang === l) + '" lang="' + (l === 'ja' ? 'ja' : l) + '">' + LANG_LABEL[l] + '</button>';
+          }).join('') +
+        '</div>' +
+      '</header>' +
+      (o.hideSubbar ? '' : '<div class="subbar"><button class="upgrade-strip" data-act="unlock">' + ICON.lock + '<span>' + esc(t('unlock_cta')) + '</span>' + ICON.arrowRight + '</button></div>') +
+      '<main class="view ' + (o.enter ? 'enter' : '') + '" id="view">' + viewHtml + '</main>' +
+      (o.hideTabs ? '' : '<nav class="tabbar" aria-label="Main navigation">' + tabsHtml + '</nav>');
+  }
+
+  function plannerHtml() {
+    var d = state.examDate;
+    var res = '';
+    if (d && /^\d{4}-\d{2}-\d{2}$/.test(d)) {
+      var diff = daysUntil(d);
+      if (diff > 0) {
+        var perDay = Math.ceil(LVL_WORDS[state.level] / diff);
+        res = '<div class="plan-result"><span class="d-day">D-' + diff + '</span><span>' + esc(t('planner_plan', { d: diff, n: perDay, lvl: state.level })) + '</span></div>';
+      } else if (diff === 0) {
+        res = '<div class="plan-result"><span class="d-day">D-DAY</span><span>' + esc(t('planner_today')) + '</span></div>';
+      } else {
+        res = '<div class="plan-result warn"><span>' + esc(t('planner_past')) + '</span></div>';
+      }
+    }
+    return '<section class="block"><div class="card-soft">' +
+      '<div class="planner-head"><span class="planner-icon">' + ICON.calendar + '</span>' +
+        '<div><div class="planner-title">' + esc(t('planner_title')) + '</div><div class="planner-help">' + esc(t('planner_help')) + '</div></div>' +
+      '</div>' +
+      '<div class="planner-row">' +
+        '<input class="date-input" id="examDateInput" type="date" value="' + esc(d) + '" min="' + todayStr() + '" aria-label="' + esc(t('planner_title')) + '">' +
+        (d ? '<button class="btn btn-ghost btn-sm" data-act="exam-clear">' + esc(t('planner_clear')) + '</button>' : '') +
+      '</div>' + res +
+      '</div></section>';
+  }
+
+  function homeView() {
+    var level = state.level;
+    var due = dueIds().length;
+    var deckN = Object.keys(state.deck).length;
+    var examTime = fmtClock(EXAM_SECONDS[level]);
+    var reviewMeta = due > 0 ? t('mode_review_due', { n: due }) : deckN > 0 ? t('mode_review_cards', { n: deckN }) : t('mode_review_none');
+
+    function lv(id, name, subKey, descKey) {
+      return '<button class="level-card ' + (level === id ? 'on' : '') + '" data-act="level" data-level="' + id + '" role="radio" aria-checked="' + (level === id) + '">' +
+        '<span class="level-badge">' + id + '</span>' +
+        '<span class="level-name">' + name + '</span>' +
+        '<span class="level-sub">' + esc(t(subKey)) + '</span>' +
+        '<span class="level-desc">' + esc(t(descKey)) + '</span>' +
+        '<span class="level-meta">' + esc(t('lvl_questions')) + '</span>' +
+        '<span class="radio-dot" aria-hidden="true"></span>' +
+      '</button>';
+    }
+
+    return '' +
+    '<section class="hero">' +
+      '<span class="kicker"><span class="pulse-dot"></span>' + esc(t('home_kicker')) + '</span>' +
+      '<h1>' + esc(t('home_title')) + '</h1>' +
+      '<p class="hero-sub">' + esc(t('home_sub')) + '</p>' +
+    '</section>' +
+
+    '<section class="block">' +
+      '<div class="block-head"><h2>' + esc(t('level_label')) + '</h2></div>' +
+      '<div class="level-grid" role="radiogroup" aria-label="' + esc(t('level_label')) + '">' +
+        lv('I', 'TOPIK I', 'lvl1_sub', 'lvl1_desc') +
+        lv('II', 'TOPIK II', 'lvl2_sub', 'lvl2_desc') +
+      '</div>' +
+    '</section>' +
+
+    '<section class="block">' +
+      '<div class="block-head"><h2>' + esc(t('mode_label')) + '</h2></div>' +
+      '<div class="mode-list">' +
+        '<button class="mode-card mode-exam" data-act="start" data-mode="exam">' +
+          '<span class="mode-icon">' + ICON.timer + '</span>' +
+          '<span class="mode-body"><span class="mode-top"><span class="mode-title">' + esc(t('mode_exam_title')) + '</span><span class="chip chip-warm">' + esc(t('mode_exam_meta', { time: examTime })) + '</span></span>' +
+          '<span class="mode-desc">' + esc(t('mode_exam_desc')) + '</span></span>' +
+          '<span class="mode-go">' + ICON.play + '</span>' +
+        '</button>' +
+        '<button class="mode-card mode-study" data-act="start" data-mode="study">' +
+          '<span class="mode-icon">' + ICON.book + '</span>' +
+          '<span class="mode-body"><span class="mode-top"><span class="mode-title">' + esc(t('mode_study_title')) + '</span><span class="chip chip-brand">' + esc(t('mode_study_meta')) + '</span></span>' +
+          '<span class="mode-desc">' + esc(t('mode_study_desc')) + '</span></span>' +
+          '<span class="mode-go">' + ICON.play + '</span>' +
+        '</button>' +
+        '<button class="mode-card mode-review" data-act="tab" data-tab="review">' +
+          '<span class="mode-icon">' + ICON.cards + '</span>' +
+          '<span class="mode-body"><span class="mode-top"><span class="mode-title">' + esc(t('mode_review_title')) + '</span><span class="chip chip-reading">' + esc(reviewMeta) + '</span></span>' +
+          '<span class="mode-desc">' + esc(t('mode_review_desc')) + '</span></span>' +
+          '<span class="mode-go">' + ICON.chevronRight + '</span>' +
+        '</button>' +
+      '</div>' +
+    '</section>' +
+
+    plannerHtml() +
+
+    '<p class="disclaimer">' + esc(t('disclaimer')) + '</p>';
+  }
+
+  function sentenceHtml(q, reveal) {
+    var parts = q.text.split('___');
+    var blank = reveal
+      ? '<span class="blank filled">' + esc(q.options[q.answer]) + '</span>'
+      : '<span class="blank" aria-hidden="true"></span>';
+    return parts.map(esc).join(blank);
+  }
+
+  function questionBody(q, reveal) {
+    if (q.format === 'reading') {
+      return '<div class="passage" lang="ko">' + esc(q.passage) + '</div>' +
+        '<div class="q-question" lang="ko">' + esc(q.question) + '</div>';
+    }
+    var instrKey = 'instr_vocab';
+    if (q.format === 'underline') instrKey = q.skill === 'grammar' ? 'instr_grammar_syn' : 'instr_synonym';
+    else if (q.skill === 'grammar') instrKey = 'instr_grammar';
+    var sentence = q.format === 'underline' ? q.text : sentenceHtml(q, reveal);
+    return '<p class="instr">' + esc(t(instrKey)) + '</p>' +
+      '<div class="sentence" lang="ko">' + sentence + '</div>';
+  }
+
+  function optionsHtml(q, locked, chosen, reveal) {
+    return '<div class="options" role="radiogroup">' + q.options.map(function (op, i) {
+      var cls = '';
+      if (reveal) {
+        if (i === q.answer) cls = 'correct';
+        else if (i === chosen) cls = 'wrong';
+        else cls = 'dim';
+      } else if (chosen === i) {
+        cls = 'picked';
+      }
+      var mark = '';
+      if (reveal && i === q.answer) mark = '<span class="opt-mark">' + ICON.check + '</span>';
+      else if (reveal && i === chosen) mark = '<span class="opt-mark">' + ICON.x + '</span>';
+      return '<button class="opt ' + cls + '" data-act="option" data-i="' + i + '" role="radio" aria-checked="' + (chosen === i) + '"' + (locked ? ' disabled' : '') + '>' +
+        '<span class="num">' + NUM[i] + '</span>' +
+        '<span class="opt-text" lang="ko">' + esc(op) + '</span>' + mark +
+      '</button>';
+    }).join('') + '</div>';
+  }
+
+  function feedbackHtml(q, chosen) {
+    var ok = chosen === q.answer;
+    var lang = state.lang;
+    var flagged = !!state.deck[q.id];
+    var picked = '';
+    if (!ok && chosen !== null && chosen !== undefined) {
+      picked = '<div class="fb-picked"><span class="lbl">' + esc(t('your_answer')) + '</span><span class="val" lang="ko">' + esc(q.options[chosen]) + '</span></div>';
+    }
+    var trans = '';
+    if (q.format === 'reading') {
+      trans = '<div class="ex-item"><div class="ex-label">' + esc(t('translation_label')) + '</div>' +
+        '<div class="ex-body pre">' + esc(q.passageI18n[lang]) + '</div>' +
+        '<div class="ex-body qline">' + esc(q.questionI18n[lang]) + '</div></div>';
+    }
+    return '<section class="feedback ' + (ok ? 'is-ok' : 'is-bad') + '" id="feedback" aria-live="polite">' +
+      '<div class="fb-head"><span class="fb-icon">' + (ok ? ICON.check : ICON.x) + '</span>' +
+        '<span class="fb-title">' + esc(ok ? t('correct_title') : t('wrong_title')) + '</span></div>' +
+      picked +
+      '<div class="answer-main">' +
+        '<div class="answer-word"><span class="aw-text" lang="ko">' + esc(q.word) + '</span>' +
+          '<button class="speak-btn" data-act="speak" data-text="' + esc(speakable(q.word)) + '" aria-label="' + esc(t('listen')) + ': ' + esc(q.word) + '">' + ICON.speaker + '</button></div>' +
+        '<div class="answer-roman">/' + esc(q.roman) + '/</div>' +
+        '<div class="answer-meaning"><span class="lbl">' + esc(t('meaning_label')) + '</span>' + esc(q.meaning[lang]) + '</div>' +
+      '</div>' +
+      trans +
+      '<div class="example-block">' +
+        '<div class="lbl">' + esc(t('example_label')) + '</div>' +
+        '<div class="ex-ko"><span lang="ko">' + esc(q.example.ko) + '</span>' +
+          '<button class="speak-btn" data-act="speak" data-text="' + esc(q.example.ko) + '" aria-label="' + esc(t('listen')) + '">' + ICON.speaker + '</button></div>' +
+        '<div class="ex-tr">' + esc(q.example[lang]) + '</div>' +
+      '</div>' +
+      '<div class="explains">' +
+        '<div class="ex-item ok"><div class="ex-label">' + esc(t('why_correct')) + '</div><div class="ex-body">' + esc(q.explain.correct[lang]) + '</div></div>' +
+        '<div class="ex-item bad"><div class="ex-label">' + esc(t('why_wrong')) + '</div><div class="ex-body">' + esc(q.explain.wrong[lang]) + '</div></div>' +
+        '<div class="ex-item tip"><div class="ex-label">' + esc(t('tip_label')) + '</div><div class="ex-body">' + esc(q.explain.tip[lang]) + '</div></div>' +
+      '</div>' +
+      '<div class="fb-actions">' +
+        '<button class="btn btn-ghost btn-flag ' + (flagged ? 'on' : '') + '" data-act="flag" data-id="' + q.id + '" aria-pressed="' + flagged + '">' + ICON.bookmark + '<span>' + esc(flagged ? t('flagged') : t('flag')) + '</span></button>' +
+        '<button class="btn btn-primary" data-act="next"><span>' + esc(quiz.idx === quiz.ids.length - 1 ? t('see_result') : t('next')) + '</span>' + ICON.arrowRight + '</button>' +
+      '</div>' +
+    '</section>';
+  }
+
+  function quizView() {
+    var q = Q[quiz.ids[quiz.idx]];
+    var total = quiz.ids.length;
+    var isExam = quiz.mode === 'exam';
+    var locked = quiz.locked || quiz.chosen !== null;
+    var reveal = !isExam && quiz.chosen !== null;
+    var flagged = !!state.deck[q.id];
+    var doneCount = quiz.idx + (quiz.chosen !== null ? 1 : 0);
+    var progress = (doneCount / total) * 100;
+    var elapsed = now() - quiz.startedAt;
+    var timeLabel = isExam
+      ? fmtClock(Math.ceil(Math.max(0, quiz.limitMs - elapsed) / 1000))
+      : fmtClock(Math.floor(elapsed / 1000));
+
+    return '' +
+    '<div class="quiz-top">' +
+      '<button class="icon-btn" data-act="quit" aria-label="' + esc(t('back')) + '">' + ICON.back + '</button>' +
+      '<div class="quiz-meta"><span class="quiz-level">TOPIK ' + q.level + ' · ' + esc(modeLabel(quiz.mode)) + '</span>' +
+        '<span class="quiz-count">' + esc(t('q_of', { i: quiz.idx + 1, n: total })) + '</span></div>' +
+      '<div class="timer ' + (isExam ? 'timer-exam' : '') + '" id="timerPill">' + ICON.clock + '<span id="timerText">' + timeLabel + '</span></div>' +
+    '</div>' +
+    '<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + doneCount + '"><span style="width:' + progress.toFixed(1) + '%"></span></div>' +
+    '<article class="q-card">' +
+      '<div class="q-chips">' +
+        '<span class="chip chip-' + q.skill + '">' + esc(t('skill_' + q.skill)) + '</span>' +
+        '<button class="flag-btn ' + (flagged ? 'on' : '') + '" data-act="flag" data-id="' + q.id + '" aria-pressed="' + flagged + '">' + ICON.bookmark + '<span>' + esc(flagged ? t('flagged') : t('flag')) + '</span></button>' +
+      '</div>' +
+      questionBody(q, reveal) +
+      optionsHtml(q, locked, quiz.chosen, reveal) +
+      (isExam
+        ? '<div class="exam-foot"><p class="hint">' + esc(t('exam_hint')) + '</p>' +
+            '<button class="btn btn-ghost btn-sm" data-act="skip"' + (locked ? ' disabled' : '') + '>' + esc(t('skip')) + '</button></div>'
+        : '') +
+    '</article>' +
+    (reveal ? feedbackHtml(q, quiz.chosen) : '');
+  }
+
+  function resultView() {
+    var r = result;
+    if (!r) return '';
+    var lang = state.lang;
+    var pct = Math.round((r.correct / r.total) * 100);
+    var C = 2 * Math.PI * 52;
+    var off = C * (1 - r.correct / r.total);
+    var secs = Math.max(0, Math.round(r.timeMs / 1000));
+    var avg = Math.max(1, Math.round(secs / r.total));
+    var skillKeys = ['vocab', 'grammar', 'reading'];
+
+    var allGood = true;
+    var focusKey = null;
+    var worst = 1.01;
+    skillKeys.forEach(function (k) {
+      var s = r.skills[k];
+      if (!s.t) return;
+      var a = s.c / s.t;
+      if (a < 0.8) allGood = false;
+      if (a < worst) { worst = a; focusKey = k; }
+    });
+    var focusText = (!allGood && focusKey)
+      ? t('res_focus', { skill: t('skill_' + focusKey) + ' · ' + r.skills[focusKey].c + '/' + r.skills[focusKey].t })
+      : t('res_balanced');
+
+    var skillRows = skillKeys.map(function (k) {
+      var s = r.skills[k];
+      var a = s.t ? s.c / s.t : 0;
+      var cls = s.t === 0 ? '' : a >= 0.75 ? 'ok' : a >= 0.5 ? 'warn' : 'bad';
+      return '<div class="skill-row">' +
+        '<span class="skill-name">' + esc(t('skill_' + k)) + '</span>' +
+        '<span class="bar ' + cls + '"><i data-w="' + Math.round(a * 100) + '%" style="width:0%"></i></span>' +
+        '<span class="skill-num">' + s.c + '/' + s.t + '</span>' +
+      '</div>';
+    }).join('');
+
+    var missedHtml;
+    if (!r.missed.length) {
+      missedHtml = '<p class="stats-note" style="margin-top:2px">' + esc(t('res_perfect')) + '</p>';
+    } else {
+      missedHtml = r.missed.map(function (id) {
+        var q = Q[id];
+        var ans = null;
+        for (var i = 0; i < r.answers.length; i++) { if (r.answers[i].id === id) { ans = r.answers[i]; break; } }
+        var chosen = (ans && ans.chosen !== null && ans.chosen !== undefined) ? q.options[ans.chosen] : null;
+        return '<details class="miss-item">' +
+          '<summary>' +
+            '<span class="m-ico">' + ICON.x + '</span>' +
+            '<span class="m-main"><span class="m-word" lang="ko">' + esc(q.word) + '</span><span class="m-meaning">' + esc(q.meaning[lang]) + '</span></span>' +
+            '<span class="m-arrow">' + ICON.chevronRight + '</span>' +
+          '</summary>' +
+          '<div class="m-body">' +
+            '<div class="m-ans"><span class="lbl">' + esc(t('correct_answer')) + '</span><b lang="ko">' + esc(q.options[q.answer]) + '</b>' +
+              (chosen ? ' <span style="color:var(--bad)" lang="ko">' + esc(chosen) + '</span>' : '') + '</div>' +
+            '<div class="ex-item ok"><div class="ex-label">' + esc(t('why_correct')) + '</div><div class="ex-body">' + esc(q.explain.correct[lang]) + '</div></div>' +
+            '<div class="ex-item bad"><div class="ex-label">' + esc(t('why_wrong')) + '</div><div class="ex-body">' + esc(q.explain.wrong[lang]) + '</div></div>' +
+            '<div class="ex-item tip"><div class="ex-label">' + esc(t('tip_label')) + '</div><div class="ex-body">' + esc(q.explain.tip[lang]) + '</div></div>' +
+            '<div class="ex-ko"><span lang="ko">' + esc(q.example.ko) + '</span>' +
+              '<button class="speak-btn" data-act="speak" data-text="' + esc(q.example.ko) + '" aria-label="' + esc(t('listen')) + '">' + ICON.speaker + '</button></div>' +
+            '<div class="ex-tr">' + esc(q.example[lang]) + '</div>' +
+          '</div>' +
+        '</details>';
+      }).join('');
+    }
+
+    var avgVal = state.lang === 'ja' ? avg + '秒' : avg + 's';
+    var reviewBtnLabel = t('res_review_btn', { n: r.missed.length });
+    if (state.lang === 'en' && r.missed.length === 1) reviewBtnLabel = 'Review 1 missed word';
+
+    return '<section class="result">' +
+      '<div class="res-top">' +
+        '<span class="kicker">' + esc(t('res_kicker')) + ' · TOPIK ' + r.level + ' · ' + esc(modeLabel(r.mode)) + '</span>' +
+        '<h1>' + esc(t('res_title')) + '</h1>' +
+        '<div class="ring-wrap">' +
+          '<svg class="ring" viewBox="0 0 120 120" aria-hidden="true">' +
+            '<defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">' +
+              '<stop offset="0" stop-color="var(--brand)"/><stop offset="1" stop-color="var(--violet)"/>' +
+            '</linearGradient></defs>' +
+            '<circle class="ring-track" cx="60" cy="60" r="52"/>' +
+            '<circle class="ring-fill" cx="60" cy="60" r="52" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + C.toFixed(1) + '" data-off="' + off.toFixed(1) + '"/>' +
+          '</svg>' +
+          '<div class="ring-center"><span class="ring-score">' + r.correct + '/' + r.total + '</span><span class="ring-pct">' + pct + '%</span></div>' +
+        '</div>' +
+        '<div class="res-stats">' +
+          '<div class="res-stat"><b>' + pct + '%</b><span>' + esc(t('res_accuracy')) + '</span></div>' +
+          '<div class="res-stat"><b>' + fmtClock(secs) + '</b><span>' + esc(t('res_time')) + '</span></div>' +
+          '<div class="res-stat"><b>' + avgVal + '</b><span>' + esc(t('res_avg')) + '</span></div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="est-card">' +
+        '<div class="est-label">' + ICON.award + '<span>' + esc(t('res_est_label')) + '</span></div>' +
+        '<div class="est-band">' + esc(t(r.estKey)) + '</div>' +
+        '<div class="est-note">' + esc(t(r.mode === 'exam' ? 'res_est_note_exam' : 'res_est_note_study')) + '</div>' +
+      '</div>' +
+
+      '<div class="card"><h3>' + esc(t('res_weak')) + '</h3>' + skillRows +
+        '<div class="focus-note ' + (allGood ? 'good' : '') + '">' + esc(focusText) + '</div></div>' +
+
+      '<div class="card"><h3>' + esc(t('res_missed')) + ' · ' + r.missed.length + '</h3>' + missedHtml + '</div>' +
+
+      '<div class="res-actions">' +
+        (r.missed.length ? '<button class="btn btn-primary btn-lg btn-block" data-act="review-missed">' + ICON.cards + '<span>' + esc(reviewBtnLabel) + '</span></button>' : '') +
+        '<button class="btn btn-soft btn-block" data-act="retry">' + ICON.refresh + '<span>' + esc(t('res_retry')) + '</span></button>' +
+        '<button class="btn btn-ghost btn-block" data-act="other-level">' + ICON.book + '<span>' + esc(t('res_other', { lvl: r.level === 'I' ? 'II' : 'I' })) + '</span></button>' +
+        '<button class="btn btn-upgrade btn-block" data-act="unlock">' + ICON.lock + '<span>' + esc(t('res_unlock')) + '</span></button>' +
+      '</div>' +
+    '</section>';
+  }
+
+  function deckListHtml(ids) {
+    var lang = state.lang;
+    var rows = ids.slice().sort(function (a, b) { return state.deck[a].due - state.deck[b].due; }).map(function (id) {
+      var q = Q[id];
+      var c = state.deck[id];
+      return '<div class="deck-row">' +
+        '<div class="deck-row-main"><b lang="ko">' + esc(q.word) + '</b><span>' + esc(q.meaning[lang]) + '</span></div>' +
+        '<span class="due-tag ' + (c.due <= now() ? 'now' : '') + '">' + esc(whenLabel(c.due)) + '</span>' +
+        '<button class="icon-btn sm" data-act="remove-card" data-id="' + id + '" aria-label="' + esc(t('review_remove')) + ' ' + esc(q.word) + '">' + ICON.trash + '</button>' +
+      '</div>';
+    }).join('');
+    return '<section class="card"><h3>' + ICON.cards + '<span>' + esc(t('review_list_title')) + ' · ' + ids.length + '</span></h3>' + rows + '</section>';
+  }
+
+  function reviewView() {
+    var lang = state.lang;
+    var deckIds = Object.keys(state.deck);
+    if (!review) review = initReview();
+    review.queue = review.queue.filter(function (id) { return !!state.deck[id]; });
+
+    var body = '';
+    if (review.queue.length > 0) {
+      var id = review.queue[0];
+      var q = Q[id];
+      var prog = Math.min(review.total, review.total - review.queue.length + 1);
+      if (prog < 1) prog = 1;
+      var pv = previewInterval(id);
+      var missedBanner = t('review_missed_banner', { n: review.total });
+      if (state.lang === 'en' && review.total === 1) missedBanner = 'Reviewing 1 missed word from your last set';
+      body = '<div class="review-top">' +
+          '<span class="chip chip-brand">' + esc(t('review_progress', { i: prog, n: Math.max(review.total, prog) })) + '</span>' +
+          '<span class="rev-due">' + esc(t('review_due', { n: review.queue.length })) + '</span>' +
+        '</div>' +
+        (review.fromMissed ? '<div class="banner">' + esc(missedBanner) + '</div>' : '') +
+        '<div class="fc-scene">' +
+          '<div class="flashcard" data-act="flip" role="button" tabindex="0" aria-label="' + esc(t('review_front_hint')) + '">' +
+            '<div class="fc-face fc-front">' +
+              '<span class="fc-tag">TOPIK ' + q.level + ' · ' + esc(t('skill_' + q.skill)) + '</span>' +
+              '<span class="fc-word" lang="ko">' + esc(q.word) + '</span>' +
+              '<button class="speak-btn lg" data-act="speak" data-text="' + esc(speakable(q.word)) + '" aria-label="' + esc(t('listen')) + '">' + ICON.speaker + '</button>' +
+              '<span class="fc-hint">' + esc(t('review_front_hint')) + '</span>' +
+            '</div>' +
+            '<div class="fc-face fc-back">' +
+              '<div class="fc-back-top">' +
+                '<div><span class="fc-word sm" lang="ko">' + esc(q.word) + '</span><span class="fc-roman">/' + esc(q.roman) + '/</span></div>' +
+                '<button class="speak-btn" data-act="speak" data-text="' + esc(speakable(q.word)) + '" aria-label="' + esc(t('listen')) + '">' + ICON.speaker + '</button>' +
+              '</div>' +
+              '<div class="fc-meaning"><span class="lbl">' + esc(t('meaning_label')) + '</span>' + esc(q.meaning[lang]) + '</div>' +
+              '<div class="fc-ex">' +
+                '<div class="lbl">' + esc(t('example_label')) + '</div>' +
+                '<div class="ex-ko"><span lang="ko">' + esc(q.example.ko) + '</span>' +
+                  '<button class="speak-btn" data-act="speak" data-text="' + esc(q.example.ko) + '" aria-label="' + esc(t('listen')) + '">' + ICON.speaker + '</button></div>' +
+                '<div class="ex-tr">' + esc(q.example[lang]) + '</div>' +
+              '</div>' +
+              '<div class="fc-tip"><span class="lbl">' + esc(t('tip_label')) + '</span>' + esc(q.explain.correct[lang]) + '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        (review.flipped
+          ? '<div class="grade-row">' +
+              '<button class="grade-btn grade-again" data-act="grade" data-grade="again"><b>' + esc(t('srs_again')) + '</b><small>' + esc(t('srs_again_sub')) + '</small></button>' +
+              '<button class="grade-btn grade-hard" data-act="grade" data-grade="hard"><b>' + esc(t('srs_hard')) + '</b><small>' + esc(pv.hard) + '</small></button>' +
+              '<button class="grade-btn grade-easy" data-act="grade" data-grade="easy"><b>' + esc(t('srs_easy')) + '</b><small>' + esc(pv.easy) + '</small></button>' +
+            '</div>' +
+            '<button class="link-btn" data-act="remove-card" data-id="' + id + '">' + esc(t('review_remove')) + '</button>'
+          : '<button class="btn btn-primary btn-block btn-lg" data-act="flip" style="margin-top:14px">' + esc(t('review_reveal')) + '</button>');
+    } else if (deckIds.length === 0) {
+      body = '<div class="empty">' +
+        '<span class="empty-ico">' + ICON.cards + '</span>' +
+        '<h2>' + esc(t('review_empty_title')) + '</h2>' +
+        '<p>' + esc(t('review_empty_body')) + '</p>' +
+        '<button class="btn btn-primary" data-act="start-from-review">' + esc(t('review_empty_btn')) + '</button>' +
+      '</div>';
+    } else {
+      var nextDue = Math.min.apply(null, deckIds.map(function (id) { return state.deck[id].due; }));
+      var practiceLabel = t('review_practice', { n: deckIds.length });
+      if (state.lang === 'en' && deckIds.length === 1) practiceLabel = 'Practice this card now';
+      body = '<div class="empty">' +
+        '<span class="empty-ico ok">' + ICON.checkCircle + '</span>' +
+        '<h2>' + esc(t('review_done_title')) + '</h2>' +
+        '<p>' + esc(t('review_done_body', { when: whenLabel(nextDue) })) + '</p>' +
+        '<button class="btn btn-primary" data-act="practice-all">' + esc(practiceLabel) + '</button>' +
+      '</div>';
+    }
+
+    var list = (review.queue.length === 0 && deckIds.length > 0) ? deckListHtml(deckIds) : '';
+
+    return '<div class="rev-head"><h1>' + esc(t('review_title')) + '</h1><p>' + esc(t('review_sub')) + '</p></div>' + body + list;
+  }
+
+  function statsView() {
+    var st = state.stats;
+    var lang = state.lang;
+    var acc = st.answered ? Math.round((st.correct / st.answered) * 100) : 0;
+    var deckIds = Object.keys(state.deck);
+    var mastered = deckIds.filter(function (id) { return (state.deck[id].interval || 0) >= 7; }).length;
+    var skillKeys = ['vocab', 'grammar', 'reading'];
+    var levelKeys = ['I', 'II'];
+    var watch = deckIds
+      .filter(function (id) { return (state.deck[id].lapses || 0) > 0; })
+      .sort(function (a, b) { return state.deck[b].lapses - state.deck[a].lapses; })
+      .slice(0, 5);
+
+    function row(name, s) {
+      var a = s.a ? s.c / s.a : 0;
+      var cls = s.a === 0 ? '' : a >= 0.75 ? 'ok' : a >= 0.5 ? 'warn' : 'bad';
+      return '<div class="skill-row">' +
+        '<span class="skill-name">' + esc(name) + '</span>' +
+        '<span class="bar ' + cls + '"><i data-w="' + Math.round(a * 100) + '%" style="width:0%"></i></span>' +
+        '<span class="skill-num">' + (s.a ? esc(t('stats_correct_of', { c: s.c, a: s.a })) : '—') + '</span>' +
+      '</div>';
+    }
+
+    var lvlRows = levelKeys.map(function (lv) {
+      var s = (st.byLevel && st.byLevel[lv]) || { a: 0, c: 0 };
+      return row('TOPIK ' + lv, s);
+    }).join('');
+
+    var skillRows = skillKeys.map(function (k) {
+      var s = (st.bySkill && st.bySkill[k]) || { a: 0, c: 0 };
+      return row(t('skill_' + k), s);
+    }).join('');
+
+    var watchHtml = watch.length === 0
+      ? '<p class="stats-note" style="margin-top:2px">' + esc(t('stats_watch_empty')) + '</p>'
+      : watch.map(function (id) {
+          var q = Q[id];
+          var c = state.deck[id];
+          return '<div class="watch-row"><div class="watch-main"><b lang="ko">' + esc(q.word) + '</b><span>' + esc(q.meaning[lang]) + '</span></div>' +
+            '<span class="watch-tag">' + esc(t('stats_missed_n', { n: c.lapses })) + '</span></div>';
+        }).join('');
+
+    var examBanner = '';
+    if (state.examDate) {
+      var d = daysUntil(state.examDate);
+      if (d !== null && d >= 0) {
+        examBanner = '<div class="banner">' + ICON.calendar + ' ' + esc(t('stats_exam_label')) + ' · ' + esc(t('stats_exam_d', { d: d })) + '</div>';
+      }
+    }
+
+    var streak = st.streak || 0;
+    var streakUnit = (state.lang === 'en' && streak === 1) ? 'day' : t('stat_days');
+
+    return '' +
+    '<div class="stats-head"><h1>' + esc(t('stats_title')) + '</h1></div>' +
+    examBanner +
+    (st.answered === 0 && deckIds.length === 0 ? '<p class="stats-note">' + esc(t('stats_empty_note')) + '</p>' : '') +
+    '<div class="stats-grid">' +
+      '<div class="stat-tile fire"><span class="st-ico">' + ICON.flame + '</span><b>' + streak + '<small>' + esc(streakUnit) + '</small></b><span>' + esc(t('stat_streak')) + '</span></div>' +
+      '<div class="stat-tile ok"><span class="st-ico">' + ICON.chart + '</span><b>' + acc + '%</b><span>' + esc(t('stat_accuracy')) + '</span></div>' +
+      '<div class="stat-tile brand"><span class="st-ico">' + ICON.target + '</span><b>' + (st.answered || 0) + '</b><span>' + esc(t('stat_answered')) + '</span></div>' +
+      '<div class="stat-tile violet"><span class="st-ico">' + ICON.award + '</span><b>' + mastered + '<small>/ ' + deckIds.length + '</small></b><span>' + esc(t('stat_mastered')) + '</span></div>' +
+    '</div>' +
+    '<div class="card"><h3>' + esc(t('stats_by_level')) + '</h3>' + lvlRows + '</div>' +
+    '<div class="card"><h3>' + esc(t('stats_by_skill')) + '</h3>' + skillRows + '</div>' +
+    '<div class="card"><h3>' + esc(t('stats_watch')) + '</h3>' + watchHtml + '</div>' +
+    '<div class="danger-zone"><button class="btn btn-danger btn-sm" data-act="reset">' + ICON.trash + '<span>' + esc(t('stats_reset')) + '</span></button></div>';
+  }
+
+  /* ------------------------------------------------------------------ modal */
+  function modalHtml() {
+    var m = modal;
+    var done = m.reason === 'done';
+    var feats = ['pw_f1', 'pw_f2', 'pw_f3', 'pw_f4'].map(function (k) {
+      return '<li>' + ICON.checkCircle + '<span>' + esc(t(k)) + '</span></li>';
+    }).join('');
+    var plans = '<button class="plan ' + (m.plan === 'lifetime' ? 'on' : '') + '" data-act="plan" data-plan="lifetime" role="radio" aria-checked="' + (m.plan === 'lifetime') + '">' +
+        '<span class="plan-radio" aria-hidden="true"></span>' +
+        '<span class="plan-info"><span class="plan-name">' + esc(t('pw_life')) + '<span class="badge-best">' + esc(t('pw_best')) + '</span></span>' +
+          '<span class="plan-sub">' + esc(t('pw_life_sub')) + '</span></span>' +
+        '<span class="plan-price"><b>' + esc(t('pw_price_life')) + '</b><small>' + esc(t('pw_price_life_note')) + '</small></span>' +
+      '</button>' +
+      '<button class="plan ' + (m.plan === 'pass' ? 'on' : '') + '" data-act="plan" data-plan="pass" role="radio" aria-checked="' + (m.plan === 'pass') + '">' +
+        '<span class="plan-radio" aria-hidden="true"></span>' +
+        '<span class="plan-info"><span class="plan-name">' + esc(t('pw_pass')) + '</span>' +
+          '<span class="plan-sub">' + esc(t('pw_pass_sub')) + '</span></span>' +
+        '<span class="plan-price"><b>' + esc(t('pw_price_pass')) + '</b><small>' + esc(t('pw_price_pass_note')) + '</small></span>' +
+      '</button>';
+
+    var form;
+    if (m.done) {
+      form = '<div class="pw-notified"><span class="pn-ico">' + ICON.checkCircle + '</span>' +
+        '<div><b>' + esc(t('pw_notified_title')) + '</b><p>' + esc(t('pw_notified_body', { email: m.email })) + '</p></div></div>';
+    } else {
+      form = '<form class="pw-form" id="pwForm" novalidate>' +
+        '<label class="pw-email-label" for="pwEmail">' + esc(t('pw_notify_label')) + '</label>' +
+        '<div class="pw-email-row">' +
+          '<input class="pw-email" id="pwEmail" type="email" inputmode="email" autocomplete="email" placeholder="' + esc(t('pw_email_ph')) + '" aria-label="' + esc(t('pw_notify_label')) + '" value="' + esc(m.email || '') + '"' + (m.sending ? ' disabled' : '') + '>' +
+          '<button class="btn btn-primary pw-submit" type="submit"' + (m.sending ? ' disabled aria-busy="true"' : '') + '>' + esc(t(m.sending ? 'pw_sending' : 'pw_notify_btn')) + '</button>' +
+        '</div>' +
+        (m.error ? '<div class="pw-error" role="alert">' + esc(m.error) + '</div>' : '') +
+      '</form>';
+    }
+
+    return '<div class="overlay" data-backdrop="1">' +
+      '<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pwTitle">' +
+        '<div class="sheet-grab" aria-hidden="true"></div>' +
+        '<button class="sheet-close" data-act="close-modal" aria-label="' + esc(t('pw_close')) + '">' + ICON.x + '</button>' +
+        '<div class="pw-kicker">' + esc(done ? t('pw_kicker_done') : t('pw_kicker_cta')) + '</div>' +
+        '<h2 class="pw-title" id="pwTitle">' + esc(t('pw_title')) + '</h2>' +
+        '<p class="pw-sub">' + esc(t('pw_sub')) + '</p>' +
+        (done && m.ctx ? '<div class="pw-result">' + esc(m.ctx) + '</div>' : '') +
+        '<ul class="pw-feats">' + feats + '</ul>' +
+        '<div class="plan-label">' + esc(t('pw_plan_label')) + '</div>' +
+        '<div class="plans" role="radiogroup" aria-label="' + esc(t('pw_plan_label')) + '">' + plans + '</div>' +
+        form +
+        '<p class="pw-note">' + esc(t('pw_note')) + '</p>' +
+        '<button class="btn btn-ghost btn-block" data-act="close-modal">' + esc(t('pw_later')) + '</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function renderModal() {
+    if (!modalRoot) return;
+    if (!modal) {
+      modalRoot.innerHTML = '';
+      document.body.classList.remove('modal-open');
+      return;
+    }
+    modalRoot.innerHTML = modalHtml();
+    document.body.classList.add('modal-open');
+    var closeBtn = modalRoot.querySelector('.sheet-close');
+    if (closeBtn) { try { closeBtn.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function openModal(reason, ctx) {
+    modal = { plan: 'lifetime', error: '', done: false, sending: false, email: '', reason: reason || 'cta', ctx: ctx || '' };
+    renderModal();
+  }
+  function closeModal() {
+    if (!modal) return;
+    modal = null;
+    renderModal();
+  }
+  function updatePlanUI() {
+    if (!modal || !modalRoot) return;
+    var els = modalRoot.querySelectorAll('.plan');
+    for (var i = 0; i < els.length; i++) {
+      var on = els[i].dataset.plan === modal.plan;
+      els[i].classList.toggle('on', on);
+      els[i].setAttribute('aria-checked', String(on));
+    }
+  }
+
+  /* ----------------------------------------------------------------- render */
+  function render() {
+    var html = '';
+    var hideSubbar = false;
+    var hideTabs = false;
+    var key = route;
+
+    if (route === 'home') html = homeView();
+    else if (route === 'quiz' && quiz) { html = quizView(); hideSubbar = true; hideTabs = true; key = 'quiz:' + quiz.idx; }
+    else if (route === 'result') html = resultView();
+    else if (route === 'review') { html = reviewView(); key = 'review:' + (review && review.queue[0] ? review.queue[0] : 'idle') + ':' + (review && review.flipped ? 'f' : 'x'); }
+    else if (route === 'stats') html = statsView();
+    else { route = 'home'; html = homeView(); }
+
+    var enter = key !== lastViewKey;
+    lastViewKey = key;
+    var activeTab = route === 'review' ? 'review' : route === 'stats' ? 'stats' : 'home';
+
+    app.innerHTML = shell(html, { hideSubbar: hideSubbar, hideTabs: hideTabs, activeTab: activeTab, enter: enter });
+    afterRender();
+  }
+
+  function afterRender() {
+    if (route === 'quiz' && pendingScroll) {
+      pendingScroll = false;
+      (function () {
+        var fb = document.getElementById('feedback');
+        if (!fb) return;
+        setTimeout(function () {
+          var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var y = Math.max(0, fb.getBoundingClientRect().top + window.pageYOffset - 66);
+          try { window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' }); } catch (e) { window.scrollTo(0, y); }
+        }, 70);
+      })();
+    }
+
+    if (route === 'review' && review && review.flipped && review.queue.length) {
+      var fc = document.querySelector('.flashcard');
+      if (fc) {
+        requestAnimationFrame(function () { requestAnimationFrame(function () { fc.classList.add('is-flipped'); }); });
+      }
+    }
+
+    if (route === 'result') {
+      var fill = document.querySelector('.ring-fill');
+      if (fill) {
+        fill.style.strokeDashoffset = fill.getAttribute('stroke-dashoffset');
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () { fill.style.strokeDashoffset = fill.getAttribute('data-off'); });
+        });
+      }
+    }
+
+    var bars = document.querySelectorAll('.bar > i[data-w]');
+    if (bars.length) {
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          for (var i = 0; i < bars.length; i++) bars[i].style.width = bars[i].getAttribute('data-w');
+        });
+      });
+    }
+
+    if (route === 'quiz' && quiz) updateTimerUI();
+  }
+
+  /* ------------------------------------------------------------------- tick */
+  function stopTick() {
+    if (tickHandle) { clearInterval(tickHandle); tickHandle = null; }
+  }
+  function startTick() {
+    stopTick();
+    if (!quiz) return;
+    tickHandle = setInterval(function () {
+      if (!quiz || route !== 'quiz') { stopTick(); return; }
+      updateTimerUI();
+    }, 250);
+    updateTimerUI();
+  }
+  function updateTimerUI() {
+    if (!quiz) return;
+    var el = document.getElementById('timerText');
+    if (!el) return;
+    var elapsed = now() - quiz.startedAt;
+    if (quiz.mode === 'exam') {
+      var remain = Math.max(0, quiz.limitMs - elapsed);
+      el.textContent = fmtClock(Math.ceil(remain / 1000));
+      var pill = document.getElementById('timerPill');
+      if (pill) pill.classList.toggle('low', remain <= 60000);
+      if (remain <= 0) {
+        stopTick();
+        finishQuiz(true);
+      }
+    } else {
+      el.textContent = fmtClock(Math.floor(elapsed / 1000));
+    }
+  }
+
+  /* ---------------------------------------------------------------- actions */
+  function setLang(l) {
+    if (LANGS.indexOf(l) < 0) return;
+    state.lang = l;
+    save();
+    document.documentElement.lang = l;
+    render();
+    if (modal) renderModal();
+  }
+
+  function go(tab) {
+    stopTick();
+    clearTimeout(paywallTimer);
+    paywallTimer = null;
+    if (modal) closeModal();
+    quiz = null;
+    pendingScroll = false;
+    if (tab === 'home') {
+      route = 'home'; result = null; review = null;
+    } else if (tab === 'review') {
+      route = 'review'; result = null; review = initReview();
+    } else if (tab === 'stats') {
+      route = 'stats'; result = null; review = null;
+    }
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function startQuiz(mode, level) {
+    clearTimeout(paywallTimer);
+    paywallTimer = null;
+    if (modal) closeModal();
+    stopTick();
+    result = null;
+    review = null;
+    pendingScroll = false;
+
+    var bySkill = { vocab: [], grammar: [], reading: [] };
+    DATA.filter(function (q) { return q.level === level; }).forEach(function (q) { bySkill[q.skill].push(q.id); });
+    Object.keys(bySkill).forEach(function (k) { shuffle(bySkill[k]); });
+
+    var ids;
+    if (mode === 'exam') {
+      var take = { vocab: 4, grammar: 3, reading: 3 };
+      ids = [];
+      Object.keys(take).forEach(function (k) { ids = ids.concat(bySkill[k].slice(0, take[k])); });
+      shuffle(ids);
+    } else {
+      ids = DATA.filter(function (q) { return q.level === level; }).map(function (q) { return q.id; });
+    }
+
+    quiz = {
+      mode: mode, level: level, ids: ids, idx: 0, answers: [],
+      chosen: null, locked: false,
+      startedAt: now(), qStart: now(),
+      limitMs: EXAM_SECONDS[level] * 1000
+    };
+    route = 'quiz';
+    render();
+    window.scrollTo(0, 0);
+    startTick();
+  }
+
+  function chooseOption(i) {
+    if (!quiz || quiz.locked) return;
+    if (i < 0 || i > 3) return;
+    var q = Q[quiz.ids[quiz.idx]];
+    quiz.chosen = i;
+    quiz.locked = true;
+    quiz.answers[quiz.idx] = { chosen: i, ms: now() - quiz.qStart };
+    recordAnswer(q, i === q.answer);
+    if (i !== q.answer) addToDeck(q.id, 'wrong');
+
+    if (quiz.mode === 'exam') {
+      render();
+      setTimeout(function () { if (quiz && quiz.locked) advance(); }, 420);
+    } else {
+      pendingScroll = true;
+      render();
+    }
+  }
+
+  function skipQuestion() {
+    if (!quiz || quiz.locked) return;
+    var q = Q[quiz.ids[quiz.idx]];
+    quiz.answers[quiz.idx] = { chosen: null, ms: now() - quiz.qStart };
+    recordAnswer(q, false);
+    addToDeck(q.id, 'wrong');
+    quiz.locked = true;
+    render();
+    setTimeout(function () { if (quiz && quiz.locked) advance(); }, 260);
+  }
+
+  function advance() {
+    if (!quiz) return;
+    if (quiz.idx >= quiz.ids.length - 1) { finishQuiz(false); return; }
+    quiz.idx += 1;
+    quiz.chosen = null;
+    quiz.locked = false;
+    quiz.qStart = now();
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function quitQuiz() {
+    stopTick();
+    quiz = null;
+    pendingScroll = false;
+    route = 'home';
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function finishQuiz(auto) {
+    if (!quiz) return;
+    stopTick();
+    var s = quiz;
+    var total = s.ids.length;
+    var answers = s.ids.map(function (id, i) {
+      var a = s.answers[i];
+      if (a) return { id: id, chosen: a.chosen, ms: a.ms || 0 };
+      addToDeck(id, 'wrong');
+      return { id: id, chosen: null, ms: 0 };
+    });
+
+    var correct = 0;
+    var skills = { vocab: { c: 0, t: 0 }, grammar: { c: 0, t: 0 }, reading: { c: 0, t: 0 } };
+    var missed = [];
+    answers.forEach(function (a) {
+      var q = Q[a.id];
+      var ok = a.chosen === q.answer;
+      if (ok) correct++; else missed.push(a.id);
+      skills[q.skill].t++;
+      if (ok) skills[q.skill].c++;
+    });
+
+    var timeMs = s.mode === 'exam' ? Math.min(now() - s.startedAt, s.limitMs) : (now() - s.startedAt);
+    var p10 = total ? Math.round((correct / total) * 10) : 0;
+    var estKey = EST[s.level][EST[s.level].length - 1].key;
+    for (var bi = 0; bi < EST[s.level].length; bi++) {
+      if (p10 >= EST[s.level][bi].min) { estKey = EST[s.level][bi].key; break; }
+    }
+
+    state.stats.sessions = (state.stats.sessions || 0) + 1;
+    save();
+
+    result = {
+      mode: s.mode, level: s.level, total: total, correct: correct, timeMs: timeMs,
+      answers: answers, missed: missed, skills: skills, estKey: estKey, auto: !!auto
+    };
+    quiz = null;
+    pendingScroll = false;
+    route = 'result';
+    render();
+    window.scrollTo(0, 0);
+    if (auto) toast(t('time_up_toast'));
+    if (modal) closeModal();
+
+    clearTimeout(paywallTimer);
+    paywallTimer = setTimeout(function () {
+      if (route === 'result' && result && !modal) {
+        var ctx = t('pw_done_line', { c: result.correct, n: result.total, lvl: result.level });
+        openModal('done', ctx);
+      }
+    }, 800);
+  }
+
+  function flipCard() {
+    if (!review || review.queue.length === 0) return;
+    review.flipped = !review.flipped;
+    render();
+  }
+
+  function gradeCurrent(grade) {
+    if (!review || !review.flipped || review.queue.length === 0) return;
+    var id = review.queue[0];
+    gradeCard(id, grade);
+    if (grade === 'again') {
+      review.queue.push(review.queue.shift());
+      toast(t('srs_again_toast'));
+    } else {
+      review.queue.shift();
+      review.reviewed = (review.reviewed || 0) + 1;
+      var c = state.deck[id];
+      toast(t('srs_next_toast', { when: whenLabel(c.due) }));
+    }
+    review.flipped = false;
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function removeCard(id) {
+    if (!state.deck[id]) return;
+    delete state.deck[id];
+    save();
+    if (review) {
+      review.queue = review.queue.filter(function (x) { return x !== id; });
+      review.flipped = false;
+      if (review.queue.length === 0) review.total = 0;
+    }
+    toast(t('removed_toast'));
+    render();
+  }
+
+  function practiceAll() {
+    var ids = Object.keys(state.deck).sort(function (a, b) { return state.deck[a].due - state.deck[b].due; });
+    if (!ids.length) return;
+    review = { queue: ids, flipped: false, fromMissed: false, total: ids.length, reviewed: 0 };
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function startMissedReview() {
+    if (!result) return;
+    var ids = result.missed.filter(function (id) { return !!state.deck[id]; });
+    if (!ids.length) return;
+    stopTick();
+    clearTimeout(paywallTimer);
+    paywallTimer = null;
+    if (modal) closeModal();
+    review = { queue: ids.slice(), flipped: false, fromMissed: true, total: ids.length, reviewed: 0 };
+    route = 'review';
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  var resetArmed = false;
+  var resetTimer = null;
+
+  function resetAll() {
+    if (!resetArmed) {
+      resetArmed = true;
+      if (resetTimer) clearTimeout(resetTimer);
+      resetTimer = setTimeout(function () { resetArmed = false; }, 4000);
+      toast(t('stats_reset_confirm'));
+      return;
+    }
+    resetArmed = false;
+    if (resetTimer) clearTimeout(resetTimer);
+    var lang = state.lang;
+    state = defaultState();
+    state.lang = lang;
+    save();
+    quiz = null; result = null; review = null;
+    route = 'home';
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  /* ----------------------------------------------------------------- events */
+  function onClick(e) {
+    var el = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
+    if (!el) {
+      if (e.target && e.target.classList && e.target.classList.contains('overlay')) closeModal();
+      return;
+    }
+    var act = el.getAttribute('data-act');
+    if (act === 'lang') { setLang(el.getAttribute('data-lang')); return; }
+    if (act === 'tab') { go(el.getAttribute('data-tab')); return; }
+    if (act === 'level') { state.level = el.getAttribute('data-level') === 'II' ? 'II' : 'I'; save(); render(); return; }
+    if (act === 'start') { startQuiz(el.getAttribute('data-mode') === 'exam' ? 'exam' : 'study', state.level); return; }
+    if (act === 'unlock') { openModal('cta'); return; }
+    if (act === 'close-modal') { closeModal(); return; }
+    if (act === 'plan') { if (modal && !modal.sending) { modal.plan = el.getAttribute('data-plan') === 'pass' ? 'pass' : 'lifetime'; updatePlanUI(); } return; }
+    if (act === 'option') { chooseOption(Number(el.getAttribute('data-i'))); return; }
+    if (act === 'next') { if (quiz && quiz.chosen !== null) advance(); return; }
+    if (act === 'skip') { skipQuestion(); return; }
+    if (act === 'quit') { quitQuiz(); return; }
+    if (act === 'flag') { toggleFlag(el.getAttribute('data-id')); return; }
+    if (act === 'speak') { speak(el.getAttribute('data-text')); return; }
+    if (act === 'flip') { flipCard(); return; }
+    if (act === 'grade') { gradeCurrent(el.getAttribute('data-grade')); return; }
+    if (act === 'remove-card') { removeCard(el.getAttribute('data-id')); return; }
+    if (act === 'practice-all') { practiceAll(); return; }
+    if (act === 'start-from-review') { startQuiz('study', state.level); return; }
+    if (act === 'review-missed') { startMissedReview(); return; }
+    if (act === 'retry') { if (result) startQuiz(result.mode, result.level); return; }
+    if (act === 'other-level') {
+      if (result) {
+        state.level = result.level === 'I' ? 'II' : 'I';
+        save();
+        startQuiz(result.mode, state.level);
+      }
+      return;
+    }
+    if (act === 'exam-clear') { state.examDate = ''; save(); render(); return; }
+    if (act === 'reset') { resetAll(); return; }
+  }
+
+  function onChange(e) {
+    if (e.target && e.target.id === 'examDateInput') {
+      state.examDate = e.target.value || '';
+      save();
+      render();
+    }
+  }
+
+  function finishSignup(email) {
+    if (!modal) return;
+    modal.sending = false;
+    modal.done = true;
+    modal.email = email;
+    modal.error = '';
+    renderModal();
+  }
+
+  function submitSignup(email, plan, ctx) {
+    if (typeof window.fetch !== 'function') {
+      if (modal && modal.email === email && !modal.done) {
+        modal.sending = false;
+        modal.error = t('pw_send_error');
+        renderModal();
+      }
+      return;
+    }
+    var payload = {
+      email: email,
+      plan: plan,
+      lang: state.lang,
+      ctx: ctx || '',
+      _subject: 'TOPIK Sprint Early Access Signup'
+    };
+    var ctrl = typeof window.AbortController === 'function' ? new window.AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) { try { ctrl.abort(); } catch (e) { /* ignore */ } } }, 15000);
+    window.fetch(FORMSUBMIT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json().catch(function () { return {}; });
+    }).then(function (data) {
+      clearTimeout(timer);
+      if (!data || !(data.success === true || String(data.success) === 'true')) throw new Error(data && data.message ? String(data.message) : 'rejected');
+      if (!modal || modal.email !== email || modal.done) return;
+      finishSignup(email);
+    }).catch(function () {
+      clearTimeout(timer);
+      if (!modal || modal.email !== email || modal.done) return;
+      modal.sending = false;
+      modal.error = t('pw_send_error');
+      renderModal();
+    });
+  }
+
+  function onSubmit(e) {
+    var form = e.target;
+    if (!form || form.id !== 'pwForm') return;
+    e.preventDefault();
+    if (!modal || modal.sending || modal.done) return;
+    var input = document.getElementById('pwEmail');
+    var val = input ? String(input.value || '').trim() : '';
+    var valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
+    if (!valid) {
+      modal.error = t('pw_invalid');
+      modal.email = '';
+      renderModal();
+      var again = document.getElementById('pwEmail');
+      if (again) { again.value = val; again.focus(); }
+      return;
+    }
+    state.notified = val;
+    save();
+    modal.sending = true;
+    modal.email = val;
+    modal.error = '';
+    var ctx = modal.reason === 'done' ? (modal.ctx || '') : '';
+    renderModal();
+    submitSignup(val, modal.plan, ctx);
+  }
+
+  function onKeydown(e) {
+    if (e.key === 'Escape' && modal) { closeModal(); return; }
+    if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.classList && e.target.classList.contains('flashcard')) {
+      e.preventDefault();
+      flipCard();
+    }
+  }
+
+  document.addEventListener('click', onClick);
+  document.addEventListener('change', onChange);
+  document.addEventListener('submit', onSubmit);
+  document.addEventListener('keydown', onKeydown);
+
+  /* -------------------------------------------------------------------- init */
+  document.documentElement.lang = state.lang;
+  render();
+})();
+
+</script>
+</body>
+</html>
