@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>fetch timing test</title></head>
+<body>
+<h1>FormSubmit AJAX timing test</h1>
+<button id="go">Run fetch</button>
+<pre id="out">idle</pre>
+<script>
+document.getElementById('go').addEventListener('click', function () {
+  var out = document.getElementById('out');
+  var t0 = Date.now();
+  out.textContent = 'sending... ' + new Date().toISOString();
+  var ctrl = new AbortController();
+  var timer = setTimeout(function () { ctrl.abort(); }, 120000);
+  fetch('https://formsubmit.co/ajax/jkim150509@gmail.com', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({ email: 'topik-sprint-setup-test3@example.com', plan: 'lifetime', lang: 'en', ctx: 'fetch timing test', _subject: 'TOPIK Sprint Early Access Signup (timing test)' }),
+    signal: ctrl.signal
+  }).then(function (res) {
+    clearTimeout(timer);
+    var el = Date.now() - t0;
+    return res.text().then(function (body) {
+      out.textContent = 'RESOLVED in ' + el + ' ms status=' + res.status + ' body=' + body.slice(0, 500);
+      document.title = 'DONE ' + el + 'ms status ' + res.status;
+    });
+  }).catch(function (err) {
+    clearTimeout(timer);
+    var el = Date.now() - t0;
+    out.textContent = 'REJECTED in ' + el + ' ms err=' + err;
+    document.title = 'FAIL ' + el + 'ms';
+  });
+});
+</script>
+</body></html>
